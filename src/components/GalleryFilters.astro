@@ -1,0 +1,67 @@
+---
+import { getDict, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getDict(lang);
+
+const filters = [
+  { key: 'all', label: t.bananas.filters.all },
+  { key: 'vignette', label: t.bananas.filters.vignette },
+  { key: 'strip', label: t.bananas.filters.strip },
+  { key: 'quadri', label: t.bananas.filters.quadri },
+  { key: 'stampe', label: t.bananas.filters.stampe },
+] as const;
+---
+
+<div class="filters" role="group" aria-label={t.bananas.filtersLabel}>
+  {
+    filters.map((filter) => (
+      <button class="filters__btn" type="button" data-f={filter.key} aria-pressed={filter.key === 'all' ? 'true' : 'false'}>
+        {filter.label}
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--on-paper-line);
+  }
+
+  .filters__btn {
+    padding: 8px 14px;
+    border: 1px solid var(--on-paper-border);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--on-paper-muted);
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .filters__btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Lo stato attivo non è più solo colore: il bordo si ispessisce e il fondo
+     cambia, così resta leggibile anche a chi non distingue l'oro dal grigio. */
+  .filters__btn[aria-pressed='true'] {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: var(--gold-fill-soft);
+  }
+</style>

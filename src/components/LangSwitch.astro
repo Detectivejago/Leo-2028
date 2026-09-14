@@ -1,0 +1,75 @@
+---
+import { localizePath, locales, getDict, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Rotta canonica senza prefisso, così il cambio lingua resta sulla stessa pagina. */
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const t = getDict(lang);
+---
+
+<nav class="lang" aria-label={t.nav.langLabel}>
+  {
+    locales.map((code, i) => (
+      <>
+        {i > 0 && (
+          <span class="lang__sep" aria-hidden="true">
+            /
+          </span>
+        )}
+        <a
+          class:list={['lang__link', { 'is-current': code === lang }]}
+          href={localizePath(path, code)}
+          hreflang={code}
+          lang={code}
+          aria-current={code === lang ? 'true' : undefined}
+        >
+          {code.toUpperCase()}
+        </a>
+      </>
+    ))
+  }
+</nav>
+
+<style>
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--track-sm);
+  }
+
+  .lang__link {
+    padding: 5px 8px;
+    border-radius: var(--radius-md);
+    color: var(--lang-ink, var(--on-night-strong));
+    transition: background 0.2s ease;
+  }
+
+  .lang__link:hover {
+    background: var(--lang-hover-bg, var(--on-night-line));
+  }
+
+  .lang__link.is-current {
+    color: var(--lang-current, var(--gold-bright));
+  }
+
+  .lang__sep {
+    color: var(--lang-sep, var(--on-night-separator));
+  }
+
+  :global(html[data-theme='paper']) .lang__link {
+    --lang-ink: var(--on-paper-strong);
+    --lang-hover-bg: var(--paper-hover);
+    --lang-current: var(--gold);
+  }
+
+  :global(html[data-theme='paper']) .lang__sep {
+    --lang-sep: var(--on-paper-separator);
+  }
+</style>

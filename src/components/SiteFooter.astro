@@ -1,0 +1,69 @@
+---
+import { getDict, localizePath, routes, type Lang } from '../i18n/utils';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  /** Sulle pagine interne il footer riporta anche il nome, che torna alla home. */
+  showHome?: boolean;
+  /** Il footer della home galleggia sul gradiente, quelli interni hanno un filo sopra. */
+  bordered?: boolean;
+}
+
+const { lang, showHome = false, bordered = false } = Astro.props;
+const t = getDict(lang);
+---
+
+<footer class:list={['footer', { 'footer--bordered': bordered }]}>
+  {
+    showHome && (
+      <a class="footer__link" href={localizePath(routes.home, lang)}>
+        {t.nav.backHome}
+      </a>
+    )
+  }
+  {site.instagram && <a class="footer__link" href={site.instagram} rel="me noopener">{t.footer.instagram}</a>}
+  {site.newsletter && <a class="footer__link" href={site.newsletter} rel="noopener">{t.footer.newsletter}</a>}
+  <a class="footer__link" href={`mailto:${site.email}`}>{t.footer.email}</a>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: var(--footer-top, 20px) var(--gutter) 28px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-md);
+    text-transform: uppercase;
+  }
+
+  /* Nel design la home ha il footer un po' più stretto in alto delle pagine interne. */
+  .footer--bordered {
+    --footer-top: 26px;
+    border-top: 1px solid var(--footer-line, var(--on-jago-line));
+  }
+
+  .footer__link {
+    color: var(--footer-ink, var(--on-night-faint));
+    transition: color 0.2s ease;
+  }
+
+  .footer__link:hover {
+    color: var(--footer-ink-hover, var(--gold-bright));
+  }
+
+  :global(html[data-theme='paper']) .footer {
+    --footer-line: var(--on-paper-line);
+  }
+
+  :global(html[data-theme='paper']) .footer__link {
+    --footer-ink: var(--on-paper-faint);
+    --footer-ink-hover: var(--gold);
+  }
+</style>

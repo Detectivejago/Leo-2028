@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LangSwitch from './LangSwitch.astro';
+import HomeScene from './HomeScene.astro';
+import HomeSimple from './HomeSimple.astro';
+import SiteFooter from './SiteFooter.astro';
+import { getDict, routes, type Lang } from '../i18n/utils';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  path={routes.home}
+  title={t.meta.home.title}
+  description={t.meta.home.description}
+  theme="night"
+>
+  <section class="home" data-mode={site.landingMode}>
+    <header class="home__header">
+      <span class="home__eyebrow">{t.home.eyebrow}</span>
+      <LangSwitch lang={lang} path={routes.home} />
+    </header>
+
+    <main id="main" class="home__body">
+      <div class="home__intro">
+        <h1 class="home__name">Leonardo<br />Stefanelli</h1>
+        <p class="home__tagline">{t.home.tagline}</p>
+      </div>
+
+      <HomeScene lang={lang} />
+      <HomeSimple lang={lang} />
+    </main>
+
+    <SiteFooter lang={lang} />
+  </section>
+</BaseLayout>
+
+<style>
+  .home {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    color: var(--cream-300);
+    background: radial-gradient(
+      120% 90% at 50% 8%,
+      var(--night-600) 0%,
+      var(--night-750) 45%,
+      var(--night-900) 100%
+    );
+  }
+
+  .home__header {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px var(--gutter);
+  }
+
+  .home__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--on-night-faint);
+  }
+
+  .home__body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(28px, 5vh, 56px);
+    padding: 0 var(--gutter) clamp(24px, 5vh, 54px);
+  }
+
+  .home__intro {
+    text-align: center;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .home__name {
+    margin: 0;
+    font-size: clamp(30px, 6.4vw, 68px);
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--cream-100);
+  }
+
+  .home__tagline {
+    margin: 16px auto 0;
+    max-width: 34ch;
+    font-style: italic;
+    font-size: clamp(15px, 1.6vw, 20px);
+    line-height: 1.5;
+    color: var(--on-night-muted);
+    text-wrap: pretty;
+  }
+</style>
+
+<script>
+  import { initParallax } from '../scripts/parallax';
+
+  // `astro:page-load` copre sia il primo caricamento sia i ritorni via view transition.
+  document.addEventListener('astro:page-load', initParallax);
+</script>

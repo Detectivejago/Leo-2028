@@ -1,0 +1,204 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getDict, fill, type Lang } from '../i18n/utils';
+import { getWorkImage } from '../data/images';
+import { site } from '../data/site';
+import type { Work } from '../data/works';
+
+interface Props {
+  work: Work;
+  lang: Lang;
+  /** Le prime schede caricano subito, il resto è lazy. */
+  eager?: boolean;
+}
+
+const { work, lang, eager = false } = Astro.props;
+const t = getDict(lang);
+
+const image = getWorkImage(work.file, work.aliases);
+const title = work.title[lang];
+const alt = work.alt?.[lang] ?? title;
+
+/** Versione grande per il lightbox, generata a build time. */
+const full = image
+  ? await getImage({ src: image, width: Math.min(image.width, 1600), format: 'webp' })
+  : null;
+
+const shopUrl = site.shop;
+const showBadge = Boolean(work.print && site.showShopBadges && shopUrl);
+const placeholderKind = t.bananas.placeholder[work.category];
+---
+
+<figure
+  class="work"
+  data-cat={work.category}
+  data-print={work.print ? '1' : undefined}
+  data-wide={work.wide ? 'true' : undefined}
+>
+  {
+    image && full ? (
+      <button
+        class="work__frame"
+        type="button"
+        data-lb-src={full.src}
+        data-lb-alt={alt}
+        data-lb-cap={title}
+        aria-label={fill(t.bananas.openWork, { title })}
+      >
+        <Image
+          class="work__img"
+          src={image}
+          alt={alt}
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 700px) 92vw, (max-width: 1180px) 45vw, 360px"
+          loading={eager ? 'eager' : 'lazy'}
+          style={`aspect-ratio:${work.ratio}`}
+        />
+      </button>
+    ) : (
+      <div class="work__empty" style={`aspect-ratio:${work.ratio}`}>
+        <span>
+          {placeholderKind}
+          <br />
+          {t.bananas.placeholder.toUpload}
+        </span>
+      </div>
+    )
+  }
+
+  <figcaption class="work__cap">
+    <span class:list={['work__title', { 'work__title--muted': !image }]}>{title}</span>
+
+    {
+      showBadge && shopUrl && (
+        <a class="work__print" href={shopUrl} rel="noopener">
+          {t.bananas.print} <span aria-hidden="true">&rarr;</span>
+        </a>
+      )
+    }
+
+    {work.meta && !showBadge && <span class="work__meta">{work.meta}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .work {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .work[data-wide] {
+    grid-column: span 2;
+  }
+
+  /* Sotto i 700px la griglia ha una colonna sola: uno `span 2` ne creerebbe una
+     implicita e la pagina scrollerebbe in orizzontale. */
+  @media (max-width: 700px) {
+    .work[data-wide] {
+      grid-column: auto;
+    }
+  }
+
+  /* --- Cornice ------------------------------------------------------- */
+
+  .work__frame {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--paper-50);
+    border: 1px solid var(--on-paper-line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-work);
+    cursor: zoom-in;
+    transition:
+      transform var(--dur-lift) var(--ease-out),
+      box-shadow var(--dur-lift) ease;
+  }
+
+  .work__frame:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-work-hover);
+  }
+
+  .work__img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    /* Il bianco della scansione sparisce sulla carta color crema. */
+    mix-blend-mode: multiply;
+  }
+
+  .work__empty {
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+    background: var(--paper-50);
+    border: 1px dashed var(--gold-line-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .work__empty span {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: var(--track-md);
+    text-transform: uppercase;
+    line-height: 1.9;
+    color: var(--on-paper-faint);
+  }
+
+  /* --- Didascalia ----------------------------------------------------- */
+
+  .work__cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .work__title {
+    font-style: italic;
+    font-size: 16.5px;
+    color: var(--on-paper-soft);
+  }
+
+  .work__title--muted {
+    color: var(--on-paper-faint);
+  }
+
+  .work__print,
+  .work__meta {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: var(--track-sm);
+    text-transform: uppercase;
+  }
+
+  .work__print {
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold-line-soft);
+    transition: color 0.2s ease;
+  }
+
+  .work__print:hover {
+    color: var(--gold-hover);
+  }
+
+  .work__meta {
+    color: var(--on-paper-faint);
+  }
+
+  /* --- Filtri ---------------------------------------------------------
+     Lo stato vive su #grid[data-filter]: nessun ciclo JS sulle schede,
+     è il CSS a decidere chi resta. */
+
+  :global(#grid[data-filter='vignette']) .work:not([data-cat='vignette']),
+  :global(#grid[data-filter='strip']) .work:not([data-cat='strip']),
+  :global(#grid[data-filter='quadri']) .work:not([data-cat='quadri']),
+  :global(#grid[data-filter='stampe']) .work:not([data-print='1']) {
+    display: none;
+  }
+</style>

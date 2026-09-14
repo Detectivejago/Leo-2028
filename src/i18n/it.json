@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "shareImageAlt": "Vignetta Bananas Comics con un uomo delle caverne che dipinge una notte stellata",
+    "home": {
+      "title": "Leonardo Stefanelli — scrittore e disegnatore",
+      "description": "Due mestieri, la stessa scrivania. Detective Jago, un noir comico. Bananas Comics, vignette a penna e acquerello."
+    },
+    "jago": {
+      "title": "Detective Jago — Leonardo Stefanelli",
+      "description": "Un romanzo noir su un uomo che indaga con metodo su cose che non lo riguardano. Casi brevi, estratti e il diario del caso."
+    },
+    "bananas": {
+      "title": "Bananas Comics — Leonardo Stefanelli",
+      "description": "Vignette, strip e quadri a penna e acquerello. Alcune opere sono disponibili come stampa."
+    },
+    "notFound": {
+      "title": "Pagina non trovata — Leonardo Stefanelli",
+      "description": "Questa pagina non esiste."
+    }
+  },
+
+  "nav": {
+    "skip": "Vai al contenuto",
+    "backHome": "Leonardo Stefanelli",
+    "toJago": "Detective Jago",
+    "toBananas": "Bananas Comics",
+    "langLabel": "Lingua",
+    "switchToEn": "Leggi in inglese",
+    "switchToIt": "Leggi in italiano"
+  },
+
+  "home": {
+    "eyebrow": "Scrittore & disegnatore",
+    "tagline": "Due mestieri, la stessa scrivania.",
+    "jago": {
+      "kicker": "Scrittura",
+      "file": "Fascicolo 01",
+      "badge": "Caso aperto",
+      "title": "Detective Jago",
+      "desc": "Un noir comico, e qualche caso minore.",
+      "cta": "Apri il fascicolo"
+    },
+    "bananas": {
+      "kicker": "Disegno",
+      "title": "Bananas Comics",
+      "desc": "Vignette, strip e qualche quadro.",
+      "cta": "Entra nella galleria"
+    }
+  },
+
+  "jago": {
+    "eyebrow": "Il lato scrittura",
+    "title": "Detective Jago",
+    "intro": "Un romanzo noir su un uomo che indaga con metodo su cose che non lo riguardano. Le pistole non servono: bastano gli affitti, i vicini e i lunedì.",
+    "ctaRead": "Leggi il primo capitolo",
+    "ctaCases": "Casi brevi",
+    "casesTitle": "Casi selezionati",
+    "caseNumber": "Caso {n}",
+    "minutes": "{n} min",
+    "excerptTitle": "Estratto",
+    "excerpt": [
+      "Il portiere disse che non aveva visto niente, e lo disse tre volte, che è due volte più di quanto serva a un uomo onesto.",
+      "Fuori pioveva quel tipo di pioggia che sembra chiedere scusa. Presi appunti su un tovagliolo, perché il taccuino l'avevo prestato a mia madre."
+    ],
+    "keepReading": "Continua a leggere",
+    "quotes": [
+      "«Noir che ride di sé senza mai smettere di essere noir.»",
+      "«Un detective che indaga soprattutto su se stesso.»"
+    ],
+    "quoteSource": "Note di lavorazione",
+    "newsletter": {
+      "title": "Il diario del caso",
+      "desc": "Una lettera quando esce un racconto nuovo. Niente di più.",
+      "label": "Il tuo indirizzo email",
+      "placeholder": "email",
+      "submit": "Iscrivimi",
+      "mailSubject": "Iscrizione al diario del caso"
+    }
+  },
+
+  "bananas": {
+    "eyebrow": "Il lato disegno",
+    "title": "Bananas Comics",
+    "intro": "Vignette a penna e acquerello. Alcune sono disponibili come stampa, altre stanno benissimo dove sono.",
+    "filtersLabel": "Filtra le opere per categoria",
+    "filters": {
+      "all": "Tutte",
+      "vignette": "Vignette",
+      "strip": "Strip",
+      "quadri": "Quadri",
+      "stampe": "Disponibili come stampa"
+    },
+    "print": "Stampa",
+    "archive": "Archivio in crescita · {n} opere",
+    "openWork": "Ingrandisci «{title}»",
+    "closeLightbox": "Chiudi",
+    "placeholder": {
+      "vignette": "Vignetta",
+      "strip": "Strip",
+      "quadri": "Quadro",
+      "toUpload": "Immagine da caricare"
+    },
+    "shop": {
+      "title": "Stampe e commissioni",
+      "desc": "Le opere segnate possono diventare stampe. Per acquisti o disegni su misura basta scrivere.",
+      "ctaShop": "Vai allo shop",
+      "ctaWrite": "Scrivimi",
+      "mailSubject": "Commissione"
+    }
+  },
+
+  "notFound": {
+    "title": "Nessuna traccia",
+    "desc": "Questa pagina non risulta agli atti. Il caso resta aperto.",
+    "cta": "Torna alla home"
+  },
+
+  "footer": {
+    "instagram": "Instagram",
+    "newsletter": "Newsletter",
+    "email": "Email"
+  }
+}

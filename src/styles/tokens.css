@@ -1,0 +1,125 @@
+/*
+ * Design token estratti da "Leonardo Stefanelli.dc.html" (Claude Design).
+ * Nel file originale erano tutti inline: qui diventano l'unica fonte di verità.
+ */
+
+:root {
+  /* --- Caratteri ----------------------------------------------------- */
+  --font-serif: 'EB Garamond Variable', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Le label mono sono sempre maiuscole e spaziate: qui le gradazioni usate */
+  --track-sm: 0.14em;
+  --track-md: 0.18em;
+  --track-lg: 0.2em;
+  --track-xl: 0.24em;
+
+  /* --- Superfici notte ----------------------------------------------- */
+  --night-900: #100e0b; /* fondo del gradiente home */
+  --night-850: #12100d; /* body, wipe */
+  --night-800: #15120e; /* Detective Jago */
+  --night-750: #1a1712; /* centro del gradiente home */
+  --night-700: #1b1712; /* fascia newsletter */
+  --night-650: #1d1913; /* hover delle card caso */
+  --night-600: #2b2621; /* alto del gradiente home */
+
+  /* --- Superfici carta ------------------------------------------------ */
+  --paper-50: #fffdf8; /* passe-partout delle opere */
+  --paper-100: #fbf8f1; /* Bananas Comics */
+  --paper-200: #f5f0e4; /* fascia stampe e commissioni */
+
+  /* --- Inchiostri ----------------------------------------------------- */
+  --ink-900: #191612; /* testo su carta */
+  --cream-100: #f4eee1;
+  --cream-200: #f2ebda;
+  --cream-300: #efe8d8;
+  --cream-400: #e9e1d0;
+
+  /* Testi su fondo scuro.
+     Nota: nel design le label più tenui erano a .42 e .40 di opacità, sotto la
+     soglia WCAG AA per testo piccolo (3.6:1). Alzate a .52/.55 → ~4.9:1 e 5.1:1. */
+  --on-night: var(--cream-100);
+  --on-night-soft: rgba(239, 232, 216, 0.72);
+  --on-night-muted: rgba(239, 232, 216, 0.62);
+  --on-night-faint: rgba(239, 232, 216, 0.52);
+  --on-night-line: rgba(239, 232, 216, 0.16);
+
+  --on-jago: var(--cream-200);
+  --on-jago-soft: rgba(233, 225, 208, 0.82);
+  --on-jago-muted: rgba(233, 225, 208, 0.6);
+  --on-jago-faint: rgba(233, 225, 208, 0.55);
+  --on-jago-line: rgba(233, 225, 208, 0.1);
+
+  /* Sul lato carta il design scendeva fino a .38 di opacità (1.5:1 su #fbf8f1).
+     Il minimo qui è .60 → 4.6:1, il primo valore che passa AA su testo piccolo. */
+  --on-paper-soft: rgba(25, 22, 18, 0.78);
+  --on-paper-muted: rgba(25, 22, 18, 0.62);
+  --on-paper-faint: rgba(25, 22, 18, 0.6);
+  --on-paper-line: rgba(25, 22, 18, 0.1);
+  --on-paper-border: rgba(25, 22, 18, 0.18);
+
+  /* --- Veli, bordi e stati ------------------------------------------------ */
+  --night-glass: rgba(21, 18, 14, 0.9);
+  --paper-glass: rgba(251, 248, 241, 0.92);
+  --night-card: rgba(239, 232, 216, 0.04);
+  --night-card-hover: rgba(239, 232, 216, 0.07);
+  --paper-hover: rgba(25, 22, 18, 0.07);
+  --on-night-strong: rgba(239, 232, 216, 0.85);
+  --on-night-separator: rgba(239, 232, 216, 0.28);
+  --on-paper-strong: rgba(25, 22, 18, 0.75);
+  --on-paper-separator: rgba(25, 22, 18, 0.3);
+  --on-paper-border-strong: rgba(25, 22, 18, 0.2);
+  --on-jago-border: rgba(233, 225, 208, 0.24);
+  --gold-fill-soft: rgba(184, 129, 31, 0.1);
+  --gold-line-soft: rgba(184, 129, 31, 0.4);
+  --gold-line-strong: rgba(184, 129, 31, 0.5);
+  --gold-bright-line-soft: rgba(200, 144, 31, 0.4);
+  --gold-bright-line-strong: rgba(200, 144, 31, 0.5);
+  --lightbox-bg: rgba(12, 10, 8, 0.92);
+  --lightbox-ink: rgba(251, 248, 241, 0.7);
+  --lightbox-ink-soft: rgba(251, 248, 241, 0.75);
+  --lightbox-border: rgba(251, 248, 241, 0.2);
+  --lightbox-border-hover: rgba(251, 248, 241, 0.5);
+  --folder-ink-muted: rgba(20, 18, 15, 0.62);
+  --folder-rule: rgba(20, 18, 15, 0.16);
+  --folder-badge-border: rgba(168, 120, 28, 0.45);
+
+  /* --- Oro ------------------------------------------------------------ */
+  --gold: #b8811f; /* su fondo chiaro */
+  --gold-deep: #a8781c; /* bordo del badge "caso aperto" */
+  --gold-bright: #c8901f; /* su fondo scuro */
+  --gold-hover: #e0a83f;
+
+  /* --- Carte del dossier ---------------------------------------------- */
+  --folder-back: #cdbfa4;
+  --folder-sheet: #f2ece0;
+  --folder-face-a: #e6d8bb;
+  --folder-face-b: #dccdae;
+  --snap-back: #fbf7ee;
+
+  /* --- Forma ----------------------------------------------------------- */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-pill: 100px;
+
+  /* --- Ombre ------------------------------------------------------------ */
+  --shadow-back: 0 22px 40px -26px rgba(0, 0, 0, 0.9);
+  --shadow-sheet: 0 18px 30px -24px rgba(0, 0, 0, 0.8);
+  --shadow-face: 0 26px 48px -22px rgba(0, 0, 0, 0.85);
+  --shadow-photo: 0 28px 50px -22px rgba(0, 0, 0, 0.85);
+  --shadow-snap: 0 20px 34px -24px rgba(0, 0, 0, 0.85);
+  --shadow-work: 0 1px 2px rgba(25, 22, 18, 0.05), 0 18px 34px -26px rgba(25, 22, 18, 0.4);
+  --shadow-work-hover: 0 1px 2px rgba(25, 22, 18, 0.06), 0 26px 44px -26px rgba(25, 22, 18, 0.45);
+
+  /* --- Movimento -------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-lift: 0.35s;
+  --dur-card: 0.5s;
+  --dur-depth: 0.6s;
+
+  /* --- Ritmo ------------------------------------------------------------ */
+  --gutter: clamp(18px, 4vw, 46px);
+  --gutter-wide: clamp(20px, 5vw, 44px);
+  --measure: 960px;
+  --measure-wide: 1180px;
+}

@@ -1,0 +1,95 @@
+---
+import { getDict, type Lang } from '../i18n/utils';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getDict(lang);
+
+/** Nel design il form faceva `preventDefault()` e basta. Finché non c'è un
+ *  endpoint vero, il blocco rimanda alla newsletter invece di fingere
+ *  un'iscrizione che non avverrebbe. */
+const endpoint = site.newsletterEndpoint;
+const newsletterHref =
+  site.newsletter ??
+  `mailto:${site.email}?subject=${encodeURIComponent(t.jago.newsletter.mailSubject)}`;
+---
+
+{
+  endpoint ? (
+    <form class="news" action={endpoint} method="post" target="_blank">
+      <label class="visually-hidden" for="newsletter-email">
+        {t.jago.newsletter.label}
+      </label>
+      <input
+        class="news__input"
+        id="newsletter-email"
+        type="email"
+        name="email"
+        autocomplete="email"
+        required
+        placeholder={t.jago.newsletter.placeholder}
+      />
+      <button class="news__submit" type="submit">
+        {t.jago.newsletter.submit}
+      </button>
+    </form>
+  ) : (
+    <div class="news">
+      <a class="news__submit" href={newsletterHref} rel="noopener">
+        {t.jago.newsletter.submit}
+      </a>
+    </div>
+  )
+}
+
+<style>
+  .news {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 280px;
+    max-width: 420px;
+  }
+
+  .news__input {
+    flex: 1;
+    min-width: 160px;
+    padding: 13px 14px;
+    color: var(--cream-200);
+    background: transparent;
+    border: 1px solid var(--on-jago-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    transition: border-color 0.2s ease;
+  }
+
+  .news__input::placeholder {
+    color: var(--on-jago-faint);
+  }
+
+  .news__input:focus {
+    border-color: var(--gold-bright);
+  }
+
+  .news__submit {
+    padding: 13px 20px;
+    color: var(--night-800);
+    background: var(--gold-bright);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: background 0.2s ease;
+  }
+
+  .news__submit:hover {
+    background: var(--gold-hover);
+  }
+</style>

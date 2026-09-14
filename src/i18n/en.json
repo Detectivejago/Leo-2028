@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "shareImageAlt": "Bananas Comics cartoon with a caveman painting a starry night",
+    "home": {
+      "title": "Leonardo Stefanelli — writer and cartoonist",
+      "description": "Two trades, one desk. Detective Jago, a comic noir. Bananas Comics, pen and watercolour cartoons."
+    },
+    "jago": {
+      "title": "Detective Jago — Leonardo Stefanelli",
+      "description": "A noir novel about a man who methodically investigates things that are none of his business. Short cases, excerpts and the case diary."
+    },
+    "bananas": {
+      "title": "Bananas Comics — Leonardo Stefanelli",
+      "description": "Pen and watercolour cartoons, strips and paintings. Some works are available as prints."
+    },
+    "notFound": {
+      "title": "Page not found — Leonardo Stefanelli",
+      "description": "This page does not exist."
+    }
+  },
+
+  "nav": {
+    "skip": "Skip to content",
+    "backHome": "Leonardo Stefanelli",
+    "toJago": "Detective Jago",
+    "toBananas": "Bananas Comics",
+    "langLabel": "Language",
+    "switchToEn": "Read in English",
+    "switchToIt": "Read in Italian"
+  },
+
+  "home": {
+    "eyebrow": "Writer & cartoonist",
+    "tagline": "Two trades, one desk.",
+    "jago": {
+      "kicker": "Writing",
+      "file": "File 01",
+      "badge": "Open case",
+      "title": "Detective Jago",
+      "desc": "A comic noir, and a few minor cases.",
+      "cta": "Open the file"
+    },
+    "bananas": {
+      "kicker": "Drawing",
+      "title": "Bananas Comics",
+      "desc": "Cartoons, strips and a few paintings.",
+      "cta": "Enter the gallery"
+    }
+  },
+
+  "jago": {
+    "eyebrow": "The writing side",
+    "title": "Detective Jago",
+    "intro": "A noir novel about a man who methodically investigates things that are none of his business. No guns required: rents, neighbours and Mondays will do.",
+    "ctaRead": "Read chapter one",
+    "ctaCases": "Short cases",
+    "casesTitle": "Selected cases",
+    "caseNumber": "Case {n}",
+    "minutes": "{n} min",
+    "excerptTitle": "Excerpt",
+    "excerpt": [
+      "The doorman said he'd seen nothing, and he said it three times, which is twice more than an honest man needs.",
+      "Outside it was raining the kind of rain that seems to apologise. I took notes on a napkin, because I'd lent my notebook to my mother."
+    ],
+    "keepReading": "Keep reading",
+    "quotes": [
+      "“Noir that laughs at itself without ever stopping being noir.”",
+      "“A detective mostly investigating himself.”"
+    ],
+    "quoteSource": "Working notes",
+    "newsletter": {
+      "title": "The case diary",
+      "desc": "One letter when a new story is out. Nothing else.",
+      "label": "Your email address",
+      "placeholder": "email",
+      "submit": "Sign me up",
+      "mailSubject": "Case diary signup"
+    }
+  },
+
+  "bananas": {
+    "eyebrow": "The drawing side",
+    "title": "Bananas Comics",
+    "intro": "Pen and watercolour cartoons. Some are available as prints, others are perfectly happy where they are.",
+    "filtersLabel": "Filter works by category",
+    "filters": {
+      "all": "All",
+      "vignette": "Cartoons",
+      "strip": "Strips",
+      "quadri": "Paintings",
+      "stampe": "Available as prints"
+    },
+    "print": "Print",
+    "archive": "Growing archive · {n} works",
+    "openWork": "Enlarge “{title}”",
+    "closeLightbox": "Close",
+    "placeholder": {
+      "vignette": "Cartoon",
+      "strip": "Strip",
+      "quadri": "Painting",
+      "toUpload": "Image to upload"
+    },
+    "shop": {
+      "title": "Prints & commissions",
+      "desc": "Marked works can become prints. For purchases or a custom drawing, just write.",
+      "ctaShop": "Visit the shop",
+      "ctaWrite": "Write to me",
+      "mailSubject": "Commission"
+    }
+  },
+
+  "notFound": {
+    "title": "No trace",
+    "desc": "This page is not on record. The case remains open.",
+    "cta": "Back to the home page"
+  },
+
+  "footer": {
+    "instagram": "Instagram",
+    "newsletter": "Newsletter",
+    "email": "Email"
+  }
+}

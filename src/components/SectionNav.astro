@@ -1,0 +1,89 @@
+---
+import LangSwitch from './LangSwitch.astro';
+import { getDict, localizePath, routes, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Rotta corrente, per far restare il cambio lingua sulla stessa pagina. */
+  path: string;
+  /** L'altra sezione, raggiungibile dalla nav come nel design. */
+  sibling: 'jago' | 'bananas';
+}
+
+const { lang, path, sibling } = Astro.props;
+const t = getDict(lang);
+
+const siblingLabel = sibling === 'jago' ? t.nav.toJago : t.nav.toBananas;
+---
+
+<nav class="nav" aria-label={t.nav.backHome}>
+  <a class="nav__home" href={localizePath(routes.home, lang)}>
+    <span aria-hidden="true">&larr;</span>
+    {t.nav.backHome}
+  </a>
+
+  <div class="nav__right">
+    <a class="nav__sibling" href={localizePath(routes[sibling], lang)}>
+      {siblingLabel}
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+    <LangSwitch lang={lang} path={path} />
+  </div>
+</nav>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px var(--gutter);
+    background: var(--nav-bg, var(--night-glass));
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--nav-line, var(--on-jago-line));
+  }
+
+  .nav__right {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 18px);
+  }
+
+  .nav__home,
+  .nav__sibling {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-lg);
+    text-transform: uppercase;
+    color: var(--nav-ink, var(--on-jago-faint));
+    transition: color 0.2s ease;
+  }
+
+  .nav__sibling {
+    letter-spacing: var(--track-md);
+  }
+
+  .nav__home:hover,
+  .nav__sibling:hover {
+    color: var(--nav-ink-hover, var(--gold-bright));
+  }
+
+  :global(html[data-theme='paper']) .nav {
+    --nav-bg: var(--paper-glass);
+    --nav-line: var(--on-paper-line);
+    --nav-ink: var(--on-paper-muted);
+    --nav-ink-hover: var(--gold);
+  }
+
+  @media (max-width: 560px) {
+    .nav__sibling {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionNav from './SectionNav.astro';
+import SiteFooter from './SiteFooter.astro';
+import NewsletterForm from './NewsletterForm.astro';
+import { getDict, fill, routes, type Lang } from '../i18n/utils';
+import { cases } from '../data/cases';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  path={routes.jago}
+  title={t.meta.jago.title}
+  description={t.meta.jago.description}
+  theme="night"
+>
+  <div class="jago">
+    <SectionNav lang={lang} path={routes.jago} sibling="bananas" />
+
+    <main id="main">
+      <header class="shell jago__hero">
+        <span class="jago__eyebrow">{t.jago.eyebrow}</span>
+        <h1 class="jago__title">{t.jago.title}</h1>
+        <p class="jago__intro">{t.jago.intro}</p>
+
+        <div class="jago__actions">
+          <a class="btn btn--solid" href="#estratto">{t.jago.ctaRead}</a>
+          <a class="btn btn--ghost" href="#casi">{t.jago.ctaCases}</a>
+        </div>
+      </header>
+
+      <section id="casi" class="shell jago__cases">
+        <h2 class="jago__sectionTitle">{t.jago.casesTitle}</h2>
+
+        <div class="cases">
+          {
+            cases.map((entry) => (
+              <a class="case" href={entry.href}>
+                <span class="case__meta">
+                  {fill(t.jago.caseNumber, { n: entry.n })} &middot;{' '}
+                  {fill(t.jago.minutes, { n: entry.minutes })}
+                </span>
+                <h3 class="case__title">{entry.title[lang]}</h3>
+                <p class="case__teaser">{entry.teaser[lang]}</p>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="estratto" class="shell jago__excerpt">
+        <div>
+          <h2 class="jago__sectionTitle">{t.jago.excerptTitle}</h2>
+          {
+            t.jago.excerpt.map((paragraph, i) => (
+              <p class:list={['excerpt__p', { 'excerpt__p--soft': i > 0 }]}>{paragraph}</p>
+            ))
+          }
+          <a class="excerpt__more" href="#estratto">{t.jago.keepReading}</a>
+        </div>
+
+        <div class="quotes">
+          {
+            t.jago.quotes.map((quote) => (
+              <blockquote class="quote">
+                {quote}
+                <footer class="quote__source">{t.jago.quoteSource}</footer>
+              </blockquote>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="jago__news">
+        <div class="shell jago__newsInner">
+          <div class="jago__newsCopy">
+            <h2 class="jago__newsTitle">{t.jago.newsletter.title}</h2>
+            <p class="jago__newsDesc">{t.jago.newsletter.desc}</p>
+          </div>
+          <NewsletterForm lang={lang} />
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter lang={lang} showHome bordered />
+  </div>
+</BaseLayout>
+
+<style>
+  .jago {
+    min-height: 100vh;
+    background: var(--night-800);
+    color: var(--on-jago);
+  }
+
+  /* --- Hero ---------------------------------------------------------- */
+
+  .jago__hero {
+    padding-top: clamp(46px, 9vw, 96px);
+    padding-bottom: 40px;
+  }
+
+  .jago__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-xl);
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  .jago__title {
+    margin: 18px 0 0;
+    font-size: clamp(34px, 7vw, 72px);
+    letter-spacing: 0.01em;
+    line-height: 1.02;
+    color: var(--cream-200);
+  }
+
+  .jago__intro {
+    margin: 22px 0 0;
+    max-width: 52ch;
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.62;
+    color: var(--on-jago-soft);
+    text-wrap: pretty;
+  }
+
+  .jago__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .btn {
+    padding: 13px 22px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .btn--solid {
+    background: var(--gold-bright);
+    color: var(--night-800);
+  }
+
+  .btn--solid:hover {
+    background: var(--gold-hover);
+  }
+
+  .btn--ghost {
+    border: 1px solid var(--on-jago-border);
+    color: var(--on-jago-soft);
+  }
+
+  .btn--ghost:hover {
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+  }
+
+  /* --- Casi ----------------------------------------------------------- */
+
+  .jago__cases {
+    padding-top: 34px;
+    padding-bottom: 20px;
+    border-top: 1px solid var(--on-jago-line);
+  }
+
+  .jago__sectionTitle {
+    margin: 0 0 26px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--on-jago-faint);
+  }
+
+  /* Il gap di 1px su fondo chiaro disegna i separatori fra le celle:
+     nessun bordo da gestire agli incroci. */
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--on-jago-line);
+  }
+
+  .case {
+    display: block;
+    padding: 26px 24px 30px;
+    color: inherit;
+    background: var(--night-800);
+    transition: background 0.25s ease;
+  }
+
+  .case:hover {
+    background: var(--night-650);
+  }
+
+  .case__meta {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: var(--track-lg);
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  .case__title {
+    margin: 14px 0 10px;
+    font-size: 23px;
+    color: var(--cream-200);
+  }
+
+  .case__teaser {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--on-jago-muted);
+    text-wrap: pretty;
+  }
+
+  /* --- Estratto -------------------------------------------------------- */
+
+  .jago__excerpt {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(28px, 5vw, 56px);
+    align-items: start;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    border-top: 1px solid var(--on-jago-line);
+  }
+
+  .excerpt__p {
+    margin: 0 0 18px;
+    font-size: 18.5px;
+    line-height: 1.7;
+    color: var(--on-jago-soft);
+    text-wrap: pretty;
+  }
+
+  .excerpt__p--soft {
+    margin-bottom: 0;
+    color: var(--on-jago-muted);
+  }
+
+  .excerpt__more {
+    display: inline-block;
+    margin-top: 26px;
+    padding-bottom: 3px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--track-md);
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    border-bottom: 1px solid var(--gold-bright-line-soft);
+  }
+
+  .quotes {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .quote {
+    margin: 0;
+    padding-left: 18px;
+    border-left: 1px solid var(--gold-bright-line-strong);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--on-jago-soft);
+  }
+
+  .quote__source {
+    margin-top: 10px;
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: var(--track-md);
+    text-transform: uppercase;
+    color: var(--on-jago-faint);
+  }
+
+  /* --- Newsletter ------------------------------------------------------- */
+
+  .jago__news {
+    background: var(--night-700);
+    border-top: 1px solid var(--on-jago-line);
+  }
+
+  .jago__newsInner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 26px;
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  .jago__newsCopy {
+    max-width: 38ch;
+  }
+
+  .jago__newsTitle {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 3vw, 30px);
+    color: var(--cream-200);
+  }
+
+  .jago__newsDesc {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--on-jago-muted);
+    text-wrap: pretty;
+  }
+</style>

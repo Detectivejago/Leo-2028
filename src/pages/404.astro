@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getDict, localizePath, routes, defaultLang } from '../i18n/utils';
+
+const lang = defaultLang;
+const t = getDict(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  path="/404"
+  title={t.meta.notFound.title}
+  description={t.meta.notFound.description}
+  theme="night"
+>
+  <div class="nf">
+    <main id="main" class="nf__body">
+      <span class="nf__eyebrow">404</span>
+      <h1 class="nf__title">{t.notFound.title}</h1>
+      <p class="nf__desc">{t.notFound.desc}</p>
+      <a class="nf__cta" href={localizePath(routes.home, lang)}>
+        {t.notFound.cta} <span aria-hidden="true">&rarr;</span>
+      </a>
+    </main>
+
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: radial-gradient(
+      120% 90% at 50% 8%,
+      var(--night-600) 0%,
+      var(--night-750) 45%,
+      var(--night-900) 100%
+    );
+  }
+
+  .nf__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 60px var(--gutter);
+    text-align: center;
+  }
+
+  .nf__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-xl);
+    color: var(--gold);
+  }
+
+  .nf__title {
+    margin: 0;
+    font-size: clamp(30px, 6vw, 56px);
+    letter-spacing: 0.04em;
+    color: var(--cream-100);
+  }
+
+  .nf__desc {
+    margin: 0;
+    max-width: 38ch;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--on-night-muted);
+    text-wrap: pretty;
+  }
+
+  .nf__cta {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--track-md);
+    text-transform: uppercase;
+    color: var(--gold);
+    transition: color 0.2s ease;
+  }
+
+  .nf__cta:hover {
+    color: var(--gold-hover);
+  }
+</style>

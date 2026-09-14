@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionNav from './SectionNav.astro';
+import SiteFooter from './SiteFooter.astro';
+import GalleryFilters from './GalleryFilters.astro';
+import WorkCard from './WorkCard.astro';
+import Lightbox from './Lightbox.astro';
+import { getDict, fill, routes, type Lang } from '../i18n/utils';
+import { works } from '../data/works';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getDict(lang);
+const shopUrl = site.shop;
+---
+
+<BaseLayout
+  lang={lang}
+  path={routes.bananas}
+  title={t.meta.bananas.title}
+  description={t.meta.bananas.description}
+  theme="paper"
+>
+  <div class="bananas">
+    <SectionNav lang={lang} path={routes.bananas} sibling="jago" />
+
+    <main id="main">
+      <header class="shell shell--wide bananas__hero">
+        <div>
+          <span class="bananas__eyebrow">{t.bananas.eyebrow}</span>
+          <h1 class="bananas__title">{t.bananas.title}</h1>
+        </div>
+        <p class="bananas__intro">{t.bananas.intro}</p>
+      </header>
+
+      <div class="shell shell--wide">
+        <GalleryFilters lang={lang} />
+      </div>
+
+      <div id="grid" class="shell shell--wide grid" data-filter="all">
+        {works.map((work, i) => <WorkCard work={work} lang={lang} eager={i < 3} />)}
+      </div>
+
+      <p class="shell shell--wide bananas__archive">
+        {fill(t.bananas.archive, { n: works.length })}
+      </p>
+
+      <section class="bananas__shop">
+        <div class="shell shell--wide bananas__shopInner">
+          <div class="bananas__shopCopy">
+            <h2 class="bananas__shopTitle">{t.bananas.shop.title}</h2>
+            <p class="bananas__shopDesc">{t.bananas.shop.desc}</p>
+          </div>
+
+          <div class="bananas__shopActions">
+            {shopUrl && (
+              <a class="btn btn--dark" href={shopUrl} rel="noopener">
+                {t.bananas.shop.ctaShop}
+              </a>
+            )}
+            <a
+              class:list={['btn', shopUrl ? 'btn--outline' : 'btn--dark']}
+              href={`mailto:${site.email}?subject=${encodeURIComponent(t.bananas.shop.mailSubject)}`}
+            >
+              {t.bananas.shop.ctaWrite}
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter lang={lang} showHome bordered />
+  </div>
+
+  <Lightbox lang={lang} />
+</BaseLayout>
+
+<style>
+  .bananas {
+    min-height: 100vh;
+    background: var(--paper-100);
+    color: var(--ink-900);
+  }
+
+  /* --- Testata --------------------------------------------------------- */
+
+  .bananas__hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(24px, 4vw, 50px);
+    align-items: end;
+    padding-top: clamp(40px, 7vw, 80px);
+    padding-bottom: 30px;
+  }
+
+  .bananas__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-xl);
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .bananas__title {
+    margin: 16px 0 0;
+    font-size: clamp(34px, 6.4vw, 66px);
+    letter-spacing: 0.01em;
+    line-height: 1.03;
+  }
+
+  .bananas__intro {
+    margin: 0;
+    max-width: 44ch;
+    font-size: clamp(16px, 1.8vw, 19px);
+    line-height: 1.62;
+    color: var(--on-paper-muted);
+    text-wrap: pretty;
+  }
+
+  /* --- Griglia ---------------------------------------------------------- */
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: clamp(20px, 3vw, 38px);
+    align-items: start;
+    padding-top: clamp(26px, 4vw, 44px);
+    padding-bottom: clamp(26px, 4vw, 44px);
+  }
+
+  .bananas__archive {
+    margin: 0;
+    padding-bottom: 20px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--on-paper-muted);
+  }
+
+  /* --- Stampe e commissioni --------------------------------------------- */
+
+  .bananas__shop {
+    background: var(--paper-200);
+    border-top: 1px solid var(--on-paper-line);
+  }
+
+  .bananas__shopInner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  .bananas__shopCopy {
+    max-width: 40ch;
+  }
+
+  .bananas__shopTitle {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 3vw, 30px);
+  }
+
+  .bananas__shopDesc {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--on-paper-muted);
+    text-wrap: pretty;
+  }
+
+  .bananas__shopActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn {
+    padding: 13px 22px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .btn--dark {
+    background: var(--ink-900);
+    color: var(--paper-100);
+  }
+
+  .btn--dark:hover {
+    background: var(--gold);
+  }
+
+  .btn--outline {
+    border: 1px solid var(--on-paper-border-strong);
+    color: var(--on-paper-soft);
+  }
+
+  .btn--outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+</style>
+
+<script>
+  import { initGallery } from '../scripts/gallery';
+
+  document.addEventListener('astro:page-load', initGallery);
+</script>
