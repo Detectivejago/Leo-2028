@@ -117,14 +117,28 @@ const t = getDict(lang);
   }
 
   @media (max-width: 780px) {
+    .about__main {
+      padding-top: 30px;
+    }
+
     .about__layout {
       grid-template-columns: 1fr;
     }
 
     .about__photo {
       order: -1;
-      width: min(460px, 100%);
-      margin: 0 auto 12px;
+      width: min(420px, 86vw);
+      margin: 0 auto 18px;
+    }
+
+    .about__photo img {
+      max-height: 48vh;
+      object-fit: contain;
+    }
+
+    .about__text p {
+      font-size: 18px;
+      line-height: 1.68;
     }
 
     h1 {

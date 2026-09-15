@@ -462,6 +462,11 @@ const statueIllustration = getJagoIllustration('statue-couple');
     border-top: 1px solid var(--on-jago-line);
   }
 
+  .section:nth-of-type(n + 5) {
+    padding-top: clamp(48px, 8vw, 92px);
+    padding-bottom: clamp(48px, 8vw, 92px);
+  }
+
   .section--intro {
     display: grid;
     grid-template-columns: 88px minmax(0, 720px);
@@ -695,6 +700,17 @@ const statueIllustration = getJagoIllustration('statue-couple');
 
     .hero__visual {
       min-height: 300px;
+    }
+
+    .hero__line,
+    .section--intro p {
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .section {
+      padding-top: 46px;
+      padding-bottom: 46px;
     }
 
     .jagoIllustration {
