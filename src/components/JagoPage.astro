@@ -8,12 +8,8 @@ import {
   archiveSections,
   chapters,
   detectiveNight,
-  horoscopes,
-  jagoCartoons,
   jagoIdentity,
-  jagoNewsletter,
   jagoPath,
-  getJagoNewsletterHref,
   unreliableReviews,
 } from '../data/jago';
 import { getJagoIllustration } from '../data/jagoIllustrations';
@@ -25,10 +21,9 @@ interface Props {
 const { lang } = Astro.props;
 const t = getDict(lang);
 const latest = chapters[0];
-const teaserCartoons = jagoCartoons.slice(0, 3);
 const teaserReviews = unreliableReviews.slice(0, 3);
-const newsletterHref = getJagoNewsletterHref(lang);
 const statueIllustration = getJagoIllustration('statue-couple');
+const worldSections = archiveSections.filter((entry) => lang === 'it' || entry.route !== 'aboutYou');
 ---
 
 <BaseLayout
@@ -80,19 +75,22 @@ const statueIllustration = getJagoIllustration('statue-couple');
       </section>
 
       <section class="shell section latest" aria-labelledby="jago-latest">
-        <div class="section__head">
-          <span class="section__index">02</span>
-          <h2 id="jago-latest">{t.jagoUniverse.latestTitle}</h2>
-        </div>
+        <div class="latest__layout">
+          <div class="section__head">
+            <span class="section__index">02</span>
+            <h2 id="jago-latest">{t.jagoUniverse.latestTitle}</h2>
+            <a class="textLink" href={jagoPath('chapters', lang)}>{t.jagoUniverse.allChapters}</a>
+          </div>
 
-        <a class="latest__file" href={jagoPath('chapters', lang)}>
-          <span class="latest__meta">
-            {fill(t.jagoUniverse.caseNumber, { n: latest.n })} · {fill(t.jagoUniverse.minutes, { n: latest.minutes })} · {latest.status[lang]}
-          </span>
-          <h3>{latest.title[lang]}</h3>
-          <p>{latest.excerpt[lang]}</p>
-          <span class="linkish">{t.jagoUniverse.readMore}</span>
-        </a>
+          <a class="latest__file" href={jagoPath('chapters', lang)}>
+            <span class="latest__meta">
+              {fill(t.jagoUniverse.caseNumber, { n: latest.n })} · {fill(t.jagoUniverse.minutes, { n: latest.minutes })} · {latest.status[lang]}
+            </span>
+            <h3>{latest.title[lang]}</h3>
+            <p>{latest.excerpt[lang]}</p>
+            <span class="linkish">{t.jagoUniverse.readMore}</span>
+          </a>
+        </div>
       </section>
 
       <section class="shell section reviewsSection" aria-labelledby="jago-reviews">
@@ -133,31 +131,9 @@ const statueIllustration = getJagoIllustration('statue-couple');
         }
       </section>
 
-      <section class="shell section" aria-labelledby="jago-desk">
-        <div class="section__head section__head--split">
-          <div>
-            <span class="section__index">04</span>
-            <h2 id="jago-desk">{t.jagoUniverse.deskTitle}</h2>
-            <p>{t.jagoUniverse.deskDesc}</p>
-          </div>
-          <a class="textLink" href={jagoPath('cartoons', lang)}>{t.jagoUniverse.allCartoons}</a>
-        </div>
-
-        <div class="cartoons">
-          {
-            teaserCartoons.map((item) => (
-              <article class="cartoon">
-                <h3>{item.title[lang]}</h3>
-                <p>{item.note[lang]}</p>
-              </article>
-            ))
-          }
-        </div>
-      </section>
-
       <section class="shell section night" aria-labelledby="jago-night">
         <div>
-          <span class="section__index">05</span>
+          <span class="section__index">04</span>
           <h2 id="jago-night">{detectiveNight.title[lang]}</h2>
           <p>{detectiveNight.desc[lang]}</p>
         </div>
@@ -181,50 +157,19 @@ const statueIllustration = getJagoIllustration('statue-couple');
         </div>
       </section>
 
-      <section class="shell section split" aria-labelledby="jago-horoscope">
-        <div>
-          <span class="section__index">06</span>
-          <h2 id="jago-horoscope">{t.jagoUniverse.horoscopeTitle}</h2>
-          <p>{t.jagoUniverse.horoscopeDesc}</p>
-          <a class="textLink" href={jagoPath('horoscope', lang)}>{t.jagoUniverse.allHoroscope}</a>
-        </div>
-
-        <div class="horoscope">
-          {
-            horoscopes.map((entry) => (
-              <article>
-                <h3>{entry.sign[lang]}</h3>
-                <p>{entry.text[lang]}</p>
-              </article>
-            ))
-          }
-        </div>
-      </section>
-
-      <section class="jago__mail" aria-labelledby="jago-mail">
-        <div class="shell mail__inner">
-          <div>
-            <span class="section__index">07</span>
-            <h2 id="jago-mail">{jagoNewsletter.title[lang]}</h2>
-            <p>{jagoNewsletter.desc[lang]}</p>
-          </div>
-          <a class="action action--primary" href={newsletterHref}>{jagoNewsletter.cta[lang]}</a>
-        </div>
-      </section>
-
-      <section class="shell section" aria-labelledby="jago-archive">
+      <section class="shell section world" aria-labelledby="jago-world">
         <div class="section__head section__head--split">
           <div>
-            <span class="section__index">08</span>
-            <h2 id="jago-archive">{t.jagoUniverse.archiveTitle}</h2>
-            <p>{t.jagoUniverse.archiveDesc}</p>
+            <span class="section__index">05</span>
+            <h2 id="jago-world">{t.jagoUniverse.worldTitle}</h2>
+            <p>{t.jagoUniverse.worldDesc}</p>
           </div>
           <a class="textLink" href={jagoPath('archive', lang)}>{t.jagoUniverse.openArchive}</a>
         </div>
 
         <div class="archiveGrid">
           {
-            archiveSections.slice(0, 6).map((entry) => (
+            worldSections.map((entry) => (
               <a href={jagoPath(entry.route, lang)}>
                 <span>{entry.code}</span>
                 <strong>{entry.title[lang]}</strong>
@@ -234,6 +179,18 @@ const statueIllustration = getJagoIllustration('statue-couple');
           }
         </div>
       </section>
+
+      {
+        lang === 'it' && (
+          <section class="shell aboutYouAside" aria-labelledby="jago-about-you">
+            <a href={jagoPath('aboutYou', lang)}>
+              <span>ABOUT YOU</span>
+              <strong id="jago-about-you">{t.jagoUniverse.aboutYouAside}</strong>
+              <small aria-hidden="true">→</small>
+            </a>
+          </section>
+        )
+      }
 
     </main>
 
@@ -514,7 +471,6 @@ const statueIllustration = getJagoIllustration('statue-couple');
     transform: translateY(-3px);
   }
 
-  .cartoons,
   .reviews,
   .archiveGrid {
     display: grid;
@@ -523,30 +479,10 @@ const statueIllustration = getJagoIllustration('statue-couple');
     background: var(--on-jago-line);
   }
 
-  .cartoon,
   .reviews blockquote,
   .archiveGrid a,
-  .horoscope article,
   .record {
     background: var(--night-800);
-  }
-
-  .cartoon {
-    margin: 0;
-    padding: 22px;
-  }
-
-  .cartoon__image {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 5 / 4;
-    margin-bottom: 20px;
-    color: var(--on-jago-faint);
-    border: 1px dashed var(--gold-bright-line-strong);
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: var(--track-md);
-    text-transform: uppercase;
   }
 
   .split,
@@ -555,16 +491,6 @@ const statueIllustration = getJagoIllustration('statue-couple');
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: clamp(28px, 5vw, 58px);
-  }
-
-  .horoscope {
-    display: grid;
-    gap: 1px;
-    background: var(--on-jago-line);
-  }
-
-  .horoscope article {
-    padding: 22px 24px;
   }
 
   .reviews blockquote {
@@ -639,20 +565,6 @@ const statueIllustration = getJagoIllustration('statue-couple');
     color: var(--on-jago-faint);
   }
 
-  .jago__mail {
-    background: var(--night-700);
-    border-top: 1px solid var(--on-jago-line);
-  }
-
-  .mail__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding-top: 44px;
-    padding-bottom: 44px;
-  }
-
   .archiveGrid a {
     display: block;
     min-height: 150px;
@@ -688,6 +600,37 @@ const statueIllustration = getJagoIllustration('statue-couple');
     padding-bottom: clamp(56px, 8vw, 96px);
   }
 
+  .world {
+    padding-bottom: clamp(32px, 5vw, 54px);
+  }
+
+  .aboutYouAside {
+    padding-top: clamp(12px, 3vw, 26px);
+    padding-bottom: clamp(58px, 8vw, 104px);
+  }
+
+  .aboutYouAside a {
+    display: inline-grid;
+    gap: 6px;
+    color: inherit;
+  }
+
+  .aboutYouAside span,
+  .aboutYouAside small {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-lg);
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  .aboutYouAside strong {
+    color: var(--on-jago-muted);
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 400;
+    font-style: italic;
+  }
+
   @media (max-width: 820px) {
     .jago__hero,
     .section--intro,
@@ -718,13 +661,11 @@ const statueIllustration = getJagoIllustration('statue-couple');
       margin-top: 10px;
     }
 
-    .section__head--split,
-    .mail__inner {
+    .section__head--split {
       align-items: flex-start;
       flex-direction: column;
     }
 
-    .cartoons,
     .reviews,
     .archiveGrid {
       grid-template-columns: 1fr;
