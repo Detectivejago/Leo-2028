@@ -1,0 +1,257 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionNav from './SectionNav.astro';
+import SiteFooter from './SiteFooter.astro';
+import { getDict, routes } from '../i18n/utils';
+import type { ImageMetadata } from 'astro';
+import aboutYouText from '../data/about-you.it.txt?raw';
+import statueDrawing from '../assets/jago/about-you/statue-drawing.webp';
+import sunsetRiver from '../assets/jago/about-you/sunset-river.webp';
+import gipsoteca from '../assets/jago/about-you/gipsoteca.webp';
+
+const lang = 'it';
+const t = getDict(lang);
+
+const robertoMarker = 'Roberto e Marisol';
+const poemMarker = 'Il Battello ebbro\ndi Arthur Rimbaud';
+const finalMarker = 'cosa?';
+
+const [openingAndDialog, afterRoberto = ''] = aboutYouText.split(robertoMarker);
+const [afterRobertoBeforePoem, poemAndFinal = ''] = afterRoberto.split(poemMarker);
+const finalIndex = poemAndFinal.lastIndexOf(finalMarker);
+const poemBody = finalIndex >= 0 ? poemAndFinal.slice(0, finalIndex).trim() : poemAndFinal.trim();
+const finalText = finalIndex >= 0 ? poemAndFinal.slice(finalIndex).trim() : '';
+
+type TextBlock = {
+  kind: 'text' | 'poem';
+  paragraphs: string[][];
+};
+
+type ImageBlock = {
+  kind: 'image';
+  image: ImageMetadata;
+  alt: string;
+  className: string;
+};
+
+type FinalBlock = {
+  kind: 'final';
+  text: string;
+};
+
+type AboutYouBlock = TextBlock | ImageBlock | FinalBlock;
+
+function toParagraphs(text: string): string[][] {
+  return text
+    .trim()
+    .split(/\n{2,}/)
+    .filter(Boolean)
+    .map((paragraph) => paragraph.split('\n'));
+}
+
+const candidateBlocks: AboutYouBlock[] = [
+  { kind: 'text', paragraphs: toParagraphs(openingAndDialog) },
+  { kind: 'image', image: statueDrawing, alt: t.jagoUniverse.aboutYouStatueDrawingAlt, className: 'aboutYou__image--drawing' },
+  { kind: 'text', paragraphs: toParagraphs(`${robertoMarker}\n\n${afterRobertoBeforePoem.trim()}`) },
+  { kind: 'poem', paragraphs: toParagraphs(`${poemMarker}\n${poemBody}`) },
+  { kind: 'image', image: sunsetRiver, alt: t.jagoUniverse.aboutYouSunsetRiverAlt, className: 'aboutYou__image--river' },
+  { kind: 'image', image: gipsoteca, alt: t.jagoUniverse.aboutYouGipsotecaAlt, className: 'aboutYou__image--gipsoteca' },
+  { kind: 'final', text: finalText },
+];
+
+const blocks = candidateBlocks.filter((block) => {
+  if (block.kind === 'text' || block.kind === 'poem') return block.paragraphs.length > 0;
+  if (block.kind === 'final') return block.text.length > 0;
+  return true;
+});
+---
+
+<BaseLayout
+  lang={lang}
+  path={routes.jagoAboutYou}
+  title={t.meta.jagoAboutYou.title}
+  description={t.meta.jagoAboutYou.description}
+  theme="night"
+>
+  <div class="aboutYou">
+    <SectionNav lang={lang} path={routes.jagoAboutYou} sibling="bananas" showLang={false} />
+
+    <main id="main" class="aboutYou__main">
+      <header class="aboutYou__hero">
+        <span>{t.jagoUniverse.aboutYouCode}</span>
+        <h1>{t.jagoUniverse.aboutYouTitle}</h1>
+      </header>
+
+      <div class="aboutYou__flow">
+        {
+          blocks.map((block, index) => {
+            if (block.kind === 'image') {
+              return (
+                <figure class:list={['aboutYou__image', block.className]}>
+                  <Image src={block.image} alt={block.alt} widths={[640, 960, 1280]} sizes="(max-width: 760px) 92vw, 760px" />
+                </figure>
+              );
+            }
+
+            if (block.kind === 'final') {
+              return <p class="aboutYou__final">{block.text}</p>;
+            }
+
+            return (
+              <section class:list={['aboutYou__block', { 'aboutYou__block--poem': block.kind === 'poem' }]}>
+                <span class="aboutYou__index">{String(index + 1).padStart(2, '0')}</span>
+                <div class="aboutYou__text">
+                  {
+                    block.paragraphs.map((lines) => (
+                      <p>
+                        {lines.map((line, lineIndex) => (
+                          <>
+                            {line}
+                            {lineIndex < lines.length - 1 && <br />}
+                          </>
+                        ))}
+                      </p>
+                    ))
+                  }
+                </div>
+              </section>
+            );
+          })
+        }
+      </div>
+    </main>
+
+    <SiteFooter lang={lang} showHome bordered />
+  </div>
+</BaseLayout>
+
+<style>
+  .aboutYou {
+    min-height: 100vh;
+    color: var(--on-jago);
+    background:
+      radial-gradient(80% 45% at 50% 0%, var(--night-600) 0%, transparent 68%),
+      var(--night-800);
+  }
+
+  .aboutYou__main {
+    padding: clamp(42px, 7vw, 88px) var(--gutter) clamp(54px, 9vw, 110px);
+  }
+
+  .aboutYou__hero,
+  .aboutYou__flow {
+    width: min(920px, 100%);
+    margin: 0 auto;
+  }
+
+  .aboutYou__hero {
+    min-height: min(42vh, 380px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .aboutYou__hero span,
+  .aboutYou__index {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-xl);
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  .aboutYou__hero h1 {
+    margin: 18px 0 0;
+    font-size: clamp(46px, 10vw, 116px);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--cream-100);
+  }
+
+  .aboutYou__flow {
+    display: grid;
+    gap: clamp(46px, 9vw, 104px);
+  }
+
+  .aboutYou__block {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: clamp(18px, 4vw, 48px);
+    align-items: start;
+  }
+
+  .aboutYou__text {
+    max-width: 68ch;
+  }
+
+  .aboutYou__text p {
+    margin: 0 0 1.05em;
+    font-size: clamp(18px, 2.2vw, 25px);
+    line-height: 1.68;
+    color: var(--on-jago);
+    text-wrap: pretty;
+  }
+
+  .aboutYou__block--poem .aboutYou__text {
+    max-width: 72ch;
+  }
+
+  .aboutYou__block--poem .aboutYou__text p {
+    font-size: clamp(16px, 1.8vw, 21px);
+    line-height: 1.82;
+    color: var(--on-jago-muted);
+  }
+
+  .aboutYou__image {
+    margin: 0 auto;
+    width: min(760px, 100%);
+  }
+
+  .aboutYou__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--on-jago-line);
+    filter: saturate(0.85) contrast(1.04);
+  }
+
+  .aboutYou__image--drawing {
+    width: min(680px, 100%);
+  }
+
+  .aboutYou__image--river {
+    width: min(520px, 88%);
+  }
+
+  .aboutYou__image--gipsoteca {
+    width: min(820px, 100%);
+  }
+
+  .aboutYou__final {
+    margin: 0 auto;
+    font-style: italic;
+    font-size: clamp(28px, 6vw, 72px);
+    line-height: 1;
+    color: var(--cream-100);
+  }
+
+  @media (max-width: 720px) {
+    .aboutYou__hero {
+      min-height: 300px;
+      text-align: left;
+    }
+
+    .aboutYou__block {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .aboutYou__text p {
+      font-size: 18px;
+    }
+  }
+</style>

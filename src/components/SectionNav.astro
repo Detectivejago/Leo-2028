@@ -8,9 +8,11 @@ interface Props {
   path: string;
   /** L'altra sezione, raggiungibile dalla nav come nel design. */
   sibling: 'jago' | 'bananas';
+  /** Nasconde il cambio lingua quando una pagina non ha ancora traduzione pubblica. */
+  showLang?: boolean;
 }
 
-const { lang, path, sibling } = Astro.props;
+const { lang, path, sibling, showLang = true } = Astro.props;
 const t = getDict(lang);
 
 const siblingLabel = sibling === 'jago' ? t.nav.toJago : t.nav.toBananas;
@@ -27,7 +29,7 @@ const siblingLabel = sibling === 'jago' ? t.nav.toJago : t.nav.toBananas;
       {siblingLabel}
       <span aria-hidden="true">&rarr;</span>
     </a>
-    <LangSwitch lang={lang} path={path} />
+    {showLang && <LangSwitch lang={lang} path={path} />}
   </div>
 </nav>
 

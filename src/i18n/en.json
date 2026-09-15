@@ -37,6 +37,10 @@
       "title": "Jago Archive — Detective Jago",
       "description": "Map of the Detective Jago editorial universe: novel, cartoons, horoscope, reviews, music and mail."
     },
+    "jagoAboutYou": {
+      "title": "About You — Detective Jago",
+      "description": "An intentionally wrong page, not translated yet."
+    },
     "bananas": {
       "title": "Bananas Comics — Leonardo Stefanelli",
       "description": "Pen and watercolour cartoons, strips and paintings. Some works are available as prints."
@@ -135,7 +139,12 @@
     "chapterArchiveIntro": "The structure is ready for full chapters, excerpts and working notes.",
     "cartoonArchiveIntro": "Real images should go in src/assets/works or a future Jago-specific folder; for now every card remains an explicit placeholder.",
     "mailFuture": "The column may include",
-    "backToJago": "Back to Detective Jago"
+    "backToJago": "Back to Detective Jago",
+    "aboutYouTitle": "About You",
+    "aboutYouCode": "PAGE NOT FOUND",
+    "aboutYouStatueDrawingAlt": "Watercolour drawing of statues and hands",
+    "aboutYouSunsetRiverAlt": "River at sunset with an orange sun",
+    "aboutYouGipsotecaAlt": "Gipsoteca with statues beneath dark arches"
   },
 
   "bananas": {

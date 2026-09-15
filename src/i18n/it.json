@@ -37,6 +37,10 @@
       "title": "Archivio Jago — Detective Jago",
       "description": "Mappa dell'universo editoriale di Detective Jago: romanzo, vignette, oroscopo, recensioni, musica e posta."
     },
+    "jagoAboutYou": {
+      "title": "About You — Detective Jago",
+      "description": "Una pagina sbagliata che degenera con eleganza."
+    },
     "bananas": {
       "title": "Bananas Comics — Leonardo Stefanelli",
       "description": "Vignette, strip e quadri a penna e acquerello. Alcune opere sono disponibili come stampa."
@@ -135,7 +139,12 @@
     "chapterArchiveIntro": "La struttura è pronta per ospitare capitoli completi, estratti e appunti di lavorazione.",
     "cartoonArchiveIntro": "Le immagini reali andranno in src/assets/works o in una futura cartella dedicata a Jago; per ora ogni scheda resta un segnaposto dichiarato.",
     "mailFuture": "La rubrica potrà contenere",
-    "backToJago": "Torna a Detective Jago"
+    "backToJago": "Torna a Detective Jago",
+    "aboutYouTitle": "About You",
+    "aboutYouCode": "PAGINA NON TROVATA",
+    "aboutYouStatueDrawingAlt": "Disegno acquerellato di statue e mani",
+    "aboutYouSunsetRiverAlt": "Fiume al tramonto con sole arancione",
+    "aboutYouGipsotecaAlt": "Gipsoteca con statue sotto archi scuri"
   },
 
   "bananas": {

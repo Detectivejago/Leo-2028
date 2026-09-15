@@ -28,6 +28,7 @@ export const routes = {
   jagoNight: '/jago/detective-night',
   jagoMail: '/jago/posta',
   jagoArchive: '/jago/archivio',
+  jagoAboutYou: '/jago/about-you',
   bananas: '/bananas',
 } as const;
 
