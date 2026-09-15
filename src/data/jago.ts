@@ -33,8 +33,8 @@ export const jagoIdentity = {
   label: { it: 'Il lato scrittura', en: 'The writing side' },
   title: { it: 'Detective Jago', en: 'Detective Jago' },
   line: {
-    it: 'Detective privato e vignettista: risolve casi minori mentre fallisce indagini ben piu difficili su amore, desiderio e vita.',
-    en: 'Private detective and cartoonist: he solves minor cases while failing far harder investigations into love, desire and life.',
+    it: 'Un detective che cerca di capire il senso della vita attraverso storie d’amore, terapeuti e storie d’amore con terapeuti.',
+    en: 'A detective who tries to understand the meaning of life through love stories, therapists, and love stories with therapists.',
   },
   intro: {
     it: 'Jago vive a Milano, consegna vignette quando dovrebbe seguire una pista e prende appunti su tutto cio che non capisce. Il romanzo e il suo archivio raccolgono casi, disegni, oroscopi e prove di una lucidita intermittente.',

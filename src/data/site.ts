@@ -11,6 +11,9 @@ export const site = {
   email: 'ciao@leonardostefanelli.com',
 
   instagram: null as OptionalUrl,
+  tiktok: null as OptionalUrl,
+  youtube: null as OptionalUrl,
+  spotify: null as OptionalUrl,
   newsletter: null as OptionalUrl,
   shop: null as OptionalUrl,
 

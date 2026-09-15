@@ -3,11 +3,11 @@
     "shareImageAlt": "Bananas Comics cartoon with a caveman painting a starry night",
     "home": {
       "title": "Leonardo Stefanelli — writer and cartoonist",
-      "description": "Two trades, one desk. Detective Jago, a comic noir. Bananas Comics, pen and watercolour cartoons."
+      "description": "A film based on his life will be released soon. Neflix has claimed the rights so it doesn't have to buy them. Detective Jago, a comic noir. Bananas Comics, pen and watercolour cartoons."
     },
     "jago": {
       "title": "Detective Jago — Leonardo Stefanelli",
-      "description": "A noir novel about a man who methodically investigates things that are none of his business. Short cases, excerpts and the case diary."
+      "description": "A detective who tries to understand the meaning of life through love stories, therapists, and love stories with therapists."
     },
     "jagoChapters": {
       "title": "Chapters — Detective Jago",
@@ -59,7 +59,7 @@
 
   "home": {
     "eyebrow": "Writer & cartoonist",
-    "tagline": "Two trades, one desk.",
+    "tagline": "A film based on his life will be released soon. Neflix has claimed the rights so it doesn't have to buy them.",
     "jago": {
       "kicker": "Writing",
       "file": "File 01",
@@ -79,7 +79,7 @@
   "jago": {
     "eyebrow": "The writing side",
     "title": "Detective Jago",
-    "intro": "A noir novel about a man who methodically investigates things that are none of his business. No guns required: rents, neighbours and Mondays will do.",
+    "intro": "A detective who tries to understand the meaning of life through love stories, therapists, and love stories with therapists.",
     "ctaRead": "Read chapter one",
     "ctaCases": "Short cases",
     "casesTitle": "Selected cases",
@@ -177,6 +177,9 @@
 
   "footer": {
     "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "youtube": "YouTube",
+    "spotify": "Spotify",
     "newsletter": "Newsletter",
     "email": "Email"
   }

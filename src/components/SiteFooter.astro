@@ -12,6 +12,12 @@ interface Props {
 
 const { lang, showHome = false, bordered = false } = Astro.props;
 const t = getDict(lang);
+const socialLinks = [
+  { key: 'instagram', href: site.instagram, label: t.footer.instagram },
+  { key: 'tiktok', href: site.tiktok, label: t.footer.tiktok },
+  { key: 'youtube', href: site.youtube, label: t.footer.youtube },
+  { key: 'spotify', href: site.spotify, label: t.footer.spotify },
+].filter((link): link is { key: string; href: string; label: string } => Boolean(link.href));
 ---
 
 <footer class:list={['footer', { 'footer--bordered': bordered }]}>
@@ -22,7 +28,17 @@ const t = getDict(lang);
       </a>
     )
   }
-  {site.instagram && <a class="footer__link" href={site.instagram} rel="me noopener">{t.footer.instagram}</a>}
+  {
+    socialLinks.length > 0 && (
+      <nav class="footer__social" aria-label="Social">
+        {socialLinks.map((link) => (
+          <a class="footer__link footer__link--social" href={link.href} rel="me noopener">
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    )
+  }
   {site.newsletter && <a class="footer__link" href={site.newsletter} rel="noopener">{t.footer.newsletter}</a>}
   <a class="footer__link" href={`mailto:${site.email}`}>{t.footer.email}</a>
 </footer>
@@ -56,6 +72,17 @@ const t = getDict(lang);
 
   .footer__link:hover {
     color: var(--footer-ink-hover, var(--gold-bright));
+  }
+
+  .footer__social {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .footer__link--social {
+    font-size: 9px;
   }
 
   :global(html[data-theme='paper']) .footer {

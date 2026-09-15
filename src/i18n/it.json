@@ -3,11 +3,11 @@
     "shareImageAlt": "Vignetta Bananas Comics con un uomo delle caverne che dipinge una notte stellata",
     "home": {
       "title": "Leonardo Stefanelli — scrittore e disegnatore",
-      "description": "Due mestieri, la stessa scrivania. Detective Jago, un noir comico. Bananas Comics, vignette a penna e acquerello."
+      "description": "Presto uscirà un film tratto dalla sua vita. Neflix si è attribuito i diritti per non comprarlo. Detective Jago, un noir comico. Bananas Comics, vignette a penna e acquerello."
     },
     "jago": {
       "title": "Detective Jago — Leonardo Stefanelli",
-      "description": "Un romanzo noir su un uomo che indaga con metodo su cose che non lo riguardano. Casi brevi, estratti e il diario del caso."
+      "description": "Un detective che cerca di capire il senso della vita attraverso storie d’amore, terapeuti e storie d’amore con terapeuti."
     },
     "jagoChapters": {
       "title": "Capitoli — Detective Jago",
@@ -59,7 +59,7 @@
 
   "home": {
     "eyebrow": "Scrittore & disegnatore",
-    "tagline": "Due mestieri, la stessa scrivania.",
+    "tagline": "Presto uscirà un film tratto dalla sua vita. Neflix si è attribuito i diritti per non comprarlo.",
     "jago": {
       "kicker": "Scrittura",
       "file": "Fascicolo 01",
@@ -79,7 +79,7 @@
   "jago": {
     "eyebrow": "Il lato scrittura",
     "title": "Detective Jago",
-    "intro": "Un romanzo noir su un uomo che indaga con metodo su cose che non lo riguardano. Le pistole non servono: bastano gli affitti, i vicini e i lunedì.",
+    "intro": "Un detective che cerca di capire il senso della vita attraverso storie d’amore, terapeuti e storie d’amore con terapeuti.",
     "ctaRead": "Leggi il primo capitolo",
     "ctaCases": "Casi brevi",
     "casesTitle": "Casi selezionati",
@@ -177,6 +177,9 @@
 
   "footer": {
     "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "youtube": "YouTube",
+    "spotify": "Spotify",
     "newsletter": "Newsletter",
     "email": "Email"
   }
