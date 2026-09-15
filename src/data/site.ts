@@ -8,9 +8,9 @@ type OptionalUrl = string | null;
  */
 export const site = {
   name: 'Leonardo Stefanelli',
-  email: 'ciao@leonardostefanelli.com',
+  email: 'leonardostefanelli8@gmail.com',
 
-  instagram: null as OptionalUrl,
+  instagram: 'https://www.instagram.com/leonardostefanellli/' as OptionalUrl,
   tiktok: null as OptionalUrl,
   youtube: null as OptionalUrl,
   spotify: null as OptionalUrl,

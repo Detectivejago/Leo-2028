@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionNav from './SectionNav.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -15,6 +16,7 @@ import {
   getJagoNewsletterHref,
   unreliableReviews,
 } from '../data/jago';
+import { getJagoIllustration } from '../data/jagoIllustrations';
 
 interface Props {
   lang: Lang;
@@ -26,6 +28,7 @@ const latest = chapters[0];
 const teaserCartoons = jagoCartoons.slice(0, 3);
 const teaserReviews = unreliableReviews.slice(0, 3);
 const newsletterHref = getJagoNewsletterHref(lang);
+const statueIllustration = getJagoIllustration('statue-couple');
 ---
 
 <BaseLayout
@@ -92,10 +95,48 @@ const newsletterHref = getJagoNewsletterHref(lang);
         </a>
       </section>
 
+      <section class="shell section reviewsSection" aria-labelledby="jago-reviews">
+        <div>
+          <div class="section__head section__head--split">
+            <div>
+              <span class="section__index">03</span>
+              <h2 id="jago-reviews">{t.jagoUniverse.reviewsTitle}</h2>
+              <p>{t.jagoUniverse.reviewsDesc}</p>
+            </div>
+            <a class="textLink" href={jagoPath('reviews', lang)}>{t.jagoUniverse.allReviews}</a>
+          </div>
+
+          <div class="reviews">
+            {
+              teaserReviews.map((review) => (
+                <blockquote>
+                  <p>{review.quote[lang]}</p>
+                  <footer>{review.source[lang]}</footer>
+                </blockquote>
+              ))
+            }
+          </div>
+        </div>
+
+        {
+          statueIllustration?.image && (
+            <figure class="jagoIllustration">
+              <Image
+                src={statueIllustration.image}
+                alt={statueIllustration.alt}
+                widths={[260, 420, 640]}
+                sizes="(max-width: 760px) 72vw, 310px"
+                loading="lazy"
+              />
+            </figure>
+          )
+        }
+      </section>
+
       <section class="shell section" aria-labelledby="jago-desk">
         <div class="section__head section__head--split">
           <div>
-            <span class="section__index">03</span>
+            <span class="section__index">04</span>
             <h2 id="jago-desk">{t.jagoUniverse.deskTitle}</h2>
             <p>{t.jagoUniverse.deskDesc}</p>
           </div>
@@ -106,9 +147,6 @@ const newsletterHref = getJagoNewsletterHref(lang);
           {
             teaserCartoons.map((item) => (
               <article class="cartoon">
-                <div class="cartoon__image">
-                  <span>{t.jagoUniverse.imagePending}</span>
-                </div>
                 <h3>{item.title[lang]}</h3>
                 <p>{item.note[lang]}</p>
               </article>
@@ -117,51 +155,9 @@ const newsletterHref = getJagoNewsletterHref(lang);
         </div>
       </section>
 
-      <section class="shell section split" aria-labelledby="jago-horoscope">
-        <div>
-          <span class="section__index">04</span>
-          <h2 id="jago-horoscope">{t.jagoUniverse.horoscopeTitle}</h2>
-          <p>{t.jagoUniverse.horoscopeDesc}</p>
-          <a class="textLink" href={jagoPath('horoscope', lang)}>{t.jagoUniverse.allHoroscope}</a>
-        </div>
-
-        <div class="horoscope">
-          {
-            horoscopes.map((entry) => (
-              <article>
-                <h3>{entry.sign[lang]}</h3>
-                <p>{entry.text[lang]}</p>
-              </article>
-            ))
-          }
-        </div>
-      </section>
-
-      <section class="shell section" aria-labelledby="jago-reviews">
-        <div class="section__head section__head--split">
-          <div>
-            <span class="section__index">05</span>
-            <h2 id="jago-reviews">{t.jagoUniverse.reviewsTitle}</h2>
-            <p>{t.jagoUniverse.reviewsDesc}</p>
-          </div>
-          <a class="textLink" href={jagoPath('reviews', lang)}>{t.jagoUniverse.allReviews}</a>
-        </div>
-
-        <div class="reviews">
-          {
-            teaserReviews.map((review) => (
-              <blockquote>
-                <p>{review.quote[lang]}</p>
-                <footer>{review.source[lang]}</footer>
-              </blockquote>
-            ))
-          }
-        </div>
-      </section>
-
       <section class="shell section night" aria-labelledby="jago-night">
         <div>
-          <span class="section__index">06</span>
+          <span class="section__index">05</span>
           <h2 id="jago-night">{detectiveNight.title[lang]}</h2>
           <p>{detectiveNight.desc[lang]}</p>
         </div>
@@ -175,12 +171,32 @@ const newsletterHref = getJagoNewsletterHref(lang);
           </ol>
           {
             detectiveNight.spotifyUrl ? (
-              <a class="textLink" href={detectiveNight.spotifyUrl} rel="noopener">
+              <a class="textLink" href={detectiveNight.spotifyUrl} target="_blank" rel="noopener noreferrer">
                 {t.jagoUniverse.listenSpotify}
               </a>
             ) : (
               <p class="pending">{t.jagoUniverse.spotifyPending}</p>
             )
+          }
+        </div>
+      </section>
+
+      <section class="shell section split" aria-labelledby="jago-horoscope">
+        <div>
+          <span class="section__index">06</span>
+          <h2 id="jago-horoscope">{t.jagoUniverse.horoscopeTitle}</h2>
+          <p>{t.jagoUniverse.horoscopeDesc}</p>
+          <a class="textLink" href={jagoPath('horoscope', lang)}>{t.jagoUniverse.allHoroscope}</a>
+        </div>
+
+        <div class="horoscope">
+          {
+            horoscopes.map((entry) => (
+              <article>
+                <h3>{entry.sign[lang]}</h3>
+                <p>{entry.text[lang]}</p>
+              </article>
+            ))
           }
         </div>
       </section>
@@ -457,6 +473,13 @@ const newsletterHref = getJagoNewsletterHref(lang);
     color: var(--on-jago-soft);
   }
 
+  .reviewsSection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 310px);
+    gap: clamp(28px, 6vw, 74px);
+    align-items: center;
+  }
+
   .section__head {
     margin-bottom: 24px;
   }
@@ -557,6 +580,19 @@ const newsletterHref = getJagoNewsletterHref(lang);
     text-transform: uppercase;
   }
 
+  .jagoIllustration {
+    max-width: 310px;
+    margin: 0 auto;
+    transform: rotate(-2deg);
+  }
+
+  .jagoIllustration img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: saturate(0.86) contrast(1.04);
+  }
+
   .record {
     display: grid;
     grid-template-columns: 150px minmax(0, 1fr);
@@ -650,6 +686,7 @@ const newsletterHref = getJagoNewsletterHref(lang);
   @media (max-width: 820px) {
     .jago__hero,
     .section--intro,
+    .reviewsSection,
     .split,
     .night,
     .who__cols {
@@ -658,6 +695,11 @@ const newsletterHref = getJagoNewsletterHref(lang);
 
     .hero__visual {
       min-height: 300px;
+    }
+
+    .jagoIllustration {
+      width: min(72vw, 300px);
+      margin-top: 10px;
     }
 
     .section__head--split,

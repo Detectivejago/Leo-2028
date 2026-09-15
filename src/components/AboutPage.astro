@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from './SiteFooter.astro';
+import { getDict, routes } from '../i18n/utils';
+import leonardoPhoto from '../assets/about/leonardo-about.png';
+
+const lang = 'it';
+const t = getDict(lang);
+---
+
+<BaseLayout lang={lang} path={routes.about} title={t.meta.about.title} description={t.meta.about.description} theme="night">
+  <div class="about">
+    <header class="about__nav">
+      <a href={routes.home}>{t.nav.backHome}</a>
+    </header>
+
+    <main id="main" class="about__main">
+      <section class="about__layout" aria-labelledby="about-title">
+        <div class="about__copy">
+          <span class="about__eyebrow">{t.about.eyebrow}</span>
+          <h1 id="about-title">{t.about.title}</h1>
+          <div class="about__text">
+            {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+
+        <figure class="about__photo">
+          <Image
+            src={leonardoPhoto}
+            alt={t.about.photoAlt}
+            widths={[520, 780, 1040]}
+            sizes="(max-width: 780px) 86vw, 38vw"
+            loading="eager"
+          />
+        </figure>
+      </section>
+    </main>
+
+    <SiteFooter lang={lang} bordered />
+  </div>
+</BaseLayout>
+
+<style>
+  .about {
+    min-height: 100vh;
+    color: var(--on-jago);
+    background: var(--night-800);
+  }
+
+  .about__nav {
+    display: flex;
+    justify-content: center;
+    padding: 18px var(--gutter);
+    border-bottom: 1px solid var(--on-jago-line);
+  }
+
+  .about__nav a,
+  .about__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-lg);
+    text-transform: uppercase;
+    color: var(--on-jago-faint);
+    transition: color 0.2s ease;
+  }
+
+  .about__nav a:hover,
+  .about__nav a:focus-visible {
+    color: var(--gold-bright);
+  }
+
+  .about__main {
+    padding: clamp(42px, 7vw, 92px) var(--gutter) clamp(56px, 8vw, 108px);
+  }
+
+  .about__layout {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);
+    gap: clamp(34px, 7vw, 96px);
+    align-items: start;
+  }
+
+  h1 {
+    margin: 18px 0 28px;
+    color: var(--cream-100);
+    font-size: clamp(46px, 8vw, 92px);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 0.96;
+    text-transform: uppercase;
+  }
+
+  .about__text {
+    max-width: 60ch;
+  }
+
+  .about__text p {
+    margin: 0 0 1em;
+    color: var(--on-jago-muted);
+    font-size: clamp(18px, 2vw, 23px);
+    line-height: 1.62;
+    text-wrap: pretty;
+  }
+
+  .about__photo {
+    margin: clamp(34px, 7vw, 76px) 0 0;
+  }
+
+  .about__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--on-jago-line);
+  }
+
+  @media (max-width: 780px) {
+    .about__layout {
+      grid-template-columns: 1fr;
+    }
+
+    .about__photo {
+      order: -1;
+      width: min(460px, 100%);
+      margin: 0 auto 12px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 13vw, 60px);
+    }
+  }
+</style>

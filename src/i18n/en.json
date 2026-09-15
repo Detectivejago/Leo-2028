@@ -5,6 +5,10 @@
       "title": "Leonardo Stefanelli — writer and cartoonist",
       "description": "A film based on his life will be released soon. Neflix has claimed the rights so it doesn't have to buy them. Detective Jago, a comic noir. Bananas Comics, pen and watercolour cartoons."
     },
+    "about": {
+      "title": "About — Leonardo Stefanelli",
+      "description": "About page for Leonardo Stefanelli."
+    },
     "jago": {
       "title": "Detective Jago — Leonardo Stefanelli",
       "description": "A detective who tries to understand the meaning of life through love stories, therapists, and love stories with therapists."
@@ -64,6 +68,9 @@
   "home": {
     "eyebrow": "Writer & cartoonist",
     "tagline": "A film based on his life will be released soon. Neflix has claimed the rights so it doesn't have to buy them.",
+    "taglineLineOne": "A film based on his life will be released soon.",
+    "taglineLineTwo": "Neflix has claimed the rights so it doesn't have to buy them.",
+    "reviewsTitle": "They say about me",
     "jago": {
       "kicker": "Writing",
       "file": "File 01",
@@ -78,6 +85,27 @@
       "desc": "Cartoons, strips and a few paintings.",
       "cta": "Enter the gallery"
     }
+  },
+
+  "about": {
+    "eyebrow": "About",
+    "title": "Leonardo Stefanelli",
+    "photoAlt": "Leonardo Stefanelli in a spontaneous photograph",
+    "paragraphs": [
+      "Leonardo Stefanelli nasce nel 1994 a Milano e fin da subito mostra una propensione notevole al non capire la vita, per cui decide di diventare sceneggiatore.",
+      "Scrive e disegna per sempre.",
+      "Scrive di notte, disegna sui muri, scrive nei sogni e nei bagni pubblici.",
+      "Fallisce tutto quello che fa, viaggia poco, perde capelli, si nutre di bacche.",
+      "Poi sotto la doccia capisce il senso della vita.",
+      "Allora inizia a viaggiare, a far ricrescere i capelli, a fallire meglio, e a nutrirsi di nutella.",
+      "Nel tempo libero, lavora.",
+      "Mentre lavora, cucina e balla nudo.",
+      "E pondera.",
+      "Pondera come se non ci fosse un domani.",
+      "Durante le lunghe notti d’estate, nutre la sua passione per le danze esotiche e le droghe tribali.",
+      "Presto uscirà un film tratto dalla sua vita.",
+      "Neflix si è attribuito i diritti per non comprarlo."
+    ]
   },
 
   "jago": {
@@ -140,6 +168,8 @@
     "cartoonArchiveIntro": "Real images should go in src/assets/works or a future Jago-specific folder; for now every card remains an explicit placeholder.",
     "mailFuture": "The column may include",
     "backToJago": "Back to Detective Jago",
+    "aboutYouArchiveTitle": "About You",
+    "aboutYouArchiveDesc": "It probably is not about you.",
     "aboutYouTitle": "About You",
     "aboutYouCode": "PAGE NOT FOUND",
     "aboutYouStatueDrawingAlt": "Watercolour drawing of statues and hands",

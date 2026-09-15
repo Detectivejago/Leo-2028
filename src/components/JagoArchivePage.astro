@@ -33,6 +33,7 @@ const metaByRoute = {
   night: t.meta.jagoNight,
   mail: t.meta.jagoMail,
   archive: t.meta.jagoArchive,
+  aboutYou: t.meta.jagoAboutYou,
   home: t.meta.jago,
 } as const;
 const pathByRoute = {
@@ -43,6 +44,7 @@ const pathByRoute = {
   night: routes.jagoNight,
   mail: routes.jagoMail,
   archive: routes.jagoArchive,
+  aboutYou: routes.jagoAboutYou,
   home: routes.jago,
 } as const;
 
@@ -50,6 +52,7 @@ const current = archiveSections.find((section) => section.route === route);
 const title = current?.title[lang] ?? t.jagoUniverse.archiveTitle;
 const desc = current?.desc[lang] ?? t.jagoUniverse.archiveDesc;
 const meta = metaByRoute[route];
+const visibleArchiveSections = archiveSections.filter((entry) => lang === 'it' || entry.route !== 'aboutYou');
 ---
 
 <BaseLayout lang={lang} path={pathByRoute[route]} title={meta.title} description={meta.description} theme="night">
@@ -93,7 +96,6 @@ const meta = metaByRoute[route];
             <div class="cartoonGrid">
               {jagoCartoons.map((cartoon) => (
                 <article>
-                  <div class="placeholder">{t.jagoUniverse.imagePending}</div>
                   <h3>{cartoon.title[lang]}</h3>
                   <p>{cartoon.note[lang]}</p>
                 </article>
@@ -145,7 +147,7 @@ const meta = metaByRoute[route];
             </ol>
             {
               detectiveNight.spotifyUrl ? (
-                <a class="textLink" href={detectiveNight.spotifyUrl} rel="noopener">{t.jagoUniverse.listenSpotify}</a>
+                <a class="textLink" href={detectiveNight.spotifyUrl} target="_blank" rel="noopener noreferrer">{t.jagoUniverse.listenSpotify}</a>
               ) : (
                 <p class="pending">{t.jagoUniverse.spotifyPending}</p>
               )
@@ -173,7 +175,7 @@ const meta = metaByRoute[route];
           <section class="shell archive__section" aria-labelledby="archive-title">
             <h2 id="archive-title">{t.jagoUniverse.archiveTitle}</h2>
             <div class="map">
-              {archiveSections.map((entry) => (
+              {visibleArchiveSections.map((entry) => (
                 <a href={jagoPath(entry.route, lang)}>
                   <span>{entry.code}</span>
                   <strong>{entry.title[lang]}</strong>

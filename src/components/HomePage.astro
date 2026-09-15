@@ -6,6 +6,7 @@ import HomeSimple from './HomeSimple.astro';
 import SiteFooter from './SiteFooter.astro';
 import { getDict, routes, type Lang } from '../i18n/utils';
 import { site } from '../data/site';
+import { homeReviews } from '../data/homeReviews';
 
 interface Props {
   lang: Lang;
@@ -24,18 +25,36 @@ const t = getDict(lang);
 >
   <section class="home" data-mode={site.landingMode}>
     <header class="home__header">
-      <span class="home__eyebrow">{t.home.eyebrow}</span>
+      <a class="home__eyebrow" href={routes.about}>{t.home.eyebrow}<span aria-hidden="true"> →</span></a>
       <LangSwitch lang={lang} path={routes.home} />
     </header>
 
     <main id="main" class="home__body">
       <div class="home__intro">
         <h1 class="home__name">Leonardo<br />Stefanelli</h1>
-        <p class="home__tagline">{t.home.tagline}</p>
+        <p class="home__tagline">
+          <span>{t.home.taglineLineOne}</span>
+          <span>{t.home.taglineLineTwo}</span>
+        </p>
       </div>
 
       <HomeScene lang={lang} />
       <HomeSimple lang={lang} />
+
+      <section class="homeReviews" aria-labelledby="home-reviews-title">
+        <h2 id="home-reviews-title">{t.home.reviewsTitle}</h2>
+        <div class="homeReviews__grid">
+          {
+            homeReviews.map((review) => (
+              <blockquote>
+                <span>{review.category}</span>
+                <p>{review.quote[lang]}</p>
+                <footer>{review.source[lang]}</footer>
+              </blockquote>
+            ))
+          }
+        </div>
+      </section>
     </main>
 
     <SiteFooter lang={lang} />
@@ -75,6 +94,12 @@ const t = getDict(lang);
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--on-night-faint);
+    transition: color 0.2s ease;
+  }
+
+  .home__eyebrow:hover,
+  .home__eyebrow:focus-visible {
+    color: var(--gold-bright);
   }
 
   .home__body {
@@ -105,12 +130,69 @@ const t = getDict(lang);
 
   .home__tagline {
     margin: 16px auto 0;
-    max-width: min(56ch, 100%);
+    max-width: min(58ch, 100%);
     font-style: italic;
     font-size: clamp(14px, 1.45vw, 18px);
     line-height: 1.5;
     color: var(--on-night-muted);
     text-wrap: pretty;
+  }
+
+  .home__tagline span {
+    display: block;
+  }
+
+  .homeReviews {
+    width: min(860px, 100%);
+    margin: clamp(2px, 1vh, 10px) auto 0;
+    text-align: center;
+  }
+
+  .homeReviews h2 {
+    margin: 0 0 18px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: var(--track-xl);
+    text-transform: uppercase;
+    color: var(--on-night-faint);
+  }
+
+  .homeReviews__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 3vw, 28px);
+  }
+
+  .homeReviews blockquote {
+    margin: 0;
+  }
+
+  .homeReviews span,
+  .homeReviews footer {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: var(--track-md);
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .homeReviews p {
+    margin: 8px 0 10px;
+    color: var(--on-night-muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .homeReviews footer {
+    color: var(--on-night-faint);
+  }
+
+  @media (max-width: 720px) {
+    .homeReviews__grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
   }
 </style>
 

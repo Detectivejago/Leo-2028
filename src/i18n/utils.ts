@@ -20,6 +20,7 @@ export function getDict(lang: Lang): Dict {
 /** Le rotte canoniche, senza prefisso di lingua. */
 export const routes = {
   home: '/',
+  about: '/about',
   jago: '/jago',
   jagoChapters: '/jago/capitoli',
   jagoCartoons: '/jago/vignette',
