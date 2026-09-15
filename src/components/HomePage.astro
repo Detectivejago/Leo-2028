@@ -4,6 +4,7 @@ import LangSwitch from './LangSwitch.astro';
 import HomeScene from './HomeScene.astro';
 import HomeSimple from './HomeSimple.astro';
 import SiteFooter from './SiteFooter.astro';
+import MainNav from './MainNav.astro';
 import { getDict, routes, type Lang } from '../i18n/utils';
 import { site } from '../data/site';
 
@@ -23,6 +24,8 @@ const t = getDict(lang);
   theme="night"
 >
   <section class="home" data-mode={site.landingMode}>
+    <MainNav lang={lang} />
+
     <header class="home__header">
       <a class="home__eyebrow" href={routes.about}>{t.home.eyebrow}<span aria-hidden="true"> →</span></a>
       <LangSwitch lang={lang} path={routes.home} />

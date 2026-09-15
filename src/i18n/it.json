@@ -56,7 +56,11 @@
   },
 
   "nav": {
+    "mainLabel": "Navigazione principale",
     "skip": "Vai al contenuto",
+    "home": "Home",
+    "aboutMe": "About Me",
+    "aboutYou": "About You",
     "backHome": "Leonardo Stefanelli",
     "toJago": "Detective Jago",
     "toBananas": "Bananas Comics",

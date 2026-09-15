@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MainNav from './MainNav.astro';
 import SiteFooter from './SiteFooter.astro';
 import { getDict, routes } from '../i18n/utils';
 import leonardoPhoto from '../assets/about/leonardo-about.png';
@@ -11,9 +12,7 @@ const t = getDict(lang);
 
 <BaseLayout lang={lang} path={routes.about} title={t.meta.about.title} description={t.meta.about.description} theme="night">
   <div class="about">
-    <header class="about__nav">
-      <a href={routes.home}>{t.nav.backHome}</a>
-    </header>
+    <MainNav lang={lang} />
 
     <main id="main" class="about__main">
       <section class="about__layout" aria-labelledby="about-title">
@@ -48,26 +47,12 @@ const t = getDict(lang);
     background: var(--night-800);
   }
 
-  .about__nav {
-    display: flex;
-    justify-content: center;
-    padding: 18px var(--gutter);
-    border-bottom: 1px solid var(--on-jago-line);
-  }
-
-  .about__nav a,
   .about__eyebrow {
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: var(--track-lg);
     text-transform: uppercase;
     color: var(--on-jago-faint);
-    transition: color 0.2s ease;
-  }
-
-  .about__nav a:hover,
-  .about__nav a:focus-visible {
-    color: var(--gold-bright);
   }
 
   .about__main {
