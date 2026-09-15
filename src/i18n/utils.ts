@@ -21,6 +21,13 @@ export function getDict(lang: Lang): Dict {
 export const routes = {
   home: '/',
   jago: '/jago',
+  jagoChapters: '/jago/capitoli',
+  jagoCartoons: '/jago/vignette',
+  jagoHoroscope: '/jago/oroscopo',
+  jagoReviews: '/jago/recensioni',
+  jagoNight: '/jago/detective-night',
+  jagoMail: '/jago/posta',
+  jagoArchive: '/jago/archivio',
   bananas: '/bananas',
 } as const;
 

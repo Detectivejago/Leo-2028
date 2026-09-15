@@ -1,0 +1,401 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionNav from './SectionNav.astro';
+import SiteFooter from './SiteFooter.astro';
+import { getDict, fill, routes, type Lang } from '../i18n/utils';
+import {
+  archiveSections,
+  chapters,
+  detectiveNight,
+  horoscopes,
+  jagoCartoons,
+  jagoNewsletter,
+  jagoPath,
+  getJagoNewsletterHref,
+  unreliableReviews,
+  type JagoRouteKey,
+} from '../data/jago';
+
+interface Props {
+  lang: Lang;
+  route: JagoRouteKey;
+}
+
+const { lang, route } = Astro.props;
+const t = getDict(lang);
+const newsletterHref = getJagoNewsletterHref(lang);
+
+const metaByRoute = {
+  chapters: t.meta.jagoChapters,
+  cartoons: t.meta.jagoCartoons,
+  horoscope: t.meta.jagoHoroscope,
+  reviews: t.meta.jagoReviews,
+  night: t.meta.jagoNight,
+  mail: t.meta.jagoMail,
+  archive: t.meta.jagoArchive,
+  home: t.meta.jago,
+} as const;
+const pathByRoute = {
+  chapters: routes.jagoChapters,
+  cartoons: routes.jagoCartoons,
+  horoscope: routes.jagoHoroscope,
+  reviews: routes.jagoReviews,
+  night: routes.jagoNight,
+  mail: routes.jagoMail,
+  archive: routes.jagoArchive,
+  home: routes.jago,
+} as const;
+
+const current = archiveSections.find((section) => section.route === route);
+const title = current?.title[lang] ?? t.jagoUniverse.archiveTitle;
+const desc = current?.desc[lang] ?? t.jagoUniverse.archiveDesc;
+const meta = metaByRoute[route];
+---
+
+<BaseLayout lang={lang} path={pathByRoute[route]} title={meta.title} description={meta.description} theme="night">
+  <div class="archive">
+    <SectionNav lang={lang} path={pathByRoute[route]} sibling="bananas" />
+
+    <main id="main">
+      <header class="shell archive__hero">
+        <a class="archive__back" href={jagoPath('home', lang)}>{t.jagoUniverse.backToJago}</a>
+        <span class="archive__code">{current?.code ?? t.jagoUniverse.archiveCode}</span>
+        <h1>{title}</h1>
+        <p>{desc}</p>
+      </header>
+
+      {
+        route === 'chapters' && (
+          <section class="shell archive__section" aria-labelledby="chapters-title">
+            <h2 id="chapters-title">{t.jagoUniverse.allChapters}</h2>
+            <p class="archive__intro">{t.jagoUniverse.chapterArchiveIntro}</p>
+            <div class="chapterList">
+              {chapters.map((chapter) => (
+                <article>
+                  <span class="meta">
+                    {fill(t.jagoUniverse.caseNumber, { n: chapter.n })} · {fill(t.jagoUniverse.minutes, { n: chapter.minutes })} · {chapter.status[lang]}
+                  </span>
+                  <h3>{chapter.title[lang]}</h3>
+                  <p>{chapter.teaser[lang]}</p>
+                  <blockquote>{chapter.excerpt[lang]}</blockquote>
+                </article>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        route === 'cartoons' && (
+          <section class="shell archive__section" aria-labelledby="cartoons-title">
+            <h2 id="cartoons-title">{t.jagoUniverse.allCartoons}</h2>
+            <p class="archive__intro">{t.jagoUniverse.cartoonArchiveIntro}</p>
+            <div class="cartoonGrid">
+              {jagoCartoons.map((cartoon) => (
+                <article>
+                  <div class="placeholder">{t.jagoUniverse.imagePending}</div>
+                  <h3>{cartoon.title[lang]}</h3>
+                  <p>{cartoon.note[lang]}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        route === 'horoscope' && (
+          <section class="shell archive__section" aria-labelledby="horoscope-title">
+            <h2 id="horoscope-title">{t.jagoUniverse.allHoroscope}</h2>
+            <div class="noteList">
+              {horoscopes.map((entry) => (
+                <article>
+                  <h3>{entry.sign[lang]}</h3>
+                  <p>{entry.text[lang]}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        route === 'reviews' && (
+          <section class="shell archive__section" aria-labelledby="reviews-title">
+            <h2 id="reviews-title">{t.jagoUniverse.allReviews}</h2>
+            <div class="reviewList">
+              {unreliableReviews.map((review) => (
+                <blockquote>
+                  <p>{review.quote[lang]}</p>
+                  <footer>{review.source[lang]}</footer>
+                </blockquote>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        route === 'night' && (
+          <section class="shell archive__section music" aria-labelledby="night-title">
+            <h2 id="night-title">{detectiveNight.title[lang]}</h2>
+            <p class="archive__intro">{detectiveNight.desc[lang]}</p>
+            <ol>
+              {detectiveNight.tracks.map((track) => <li>{track.title} · {track.artist}</li>)}
+            </ol>
+            {
+              detectiveNight.spotifyUrl ? (
+                <a class="textLink" href={detectiveNight.spotifyUrl} rel="noopener">{t.jagoUniverse.listenSpotify}</a>
+              ) : (
+                <p class="pending">{t.jagoUniverse.spotifyPending}</p>
+              )
+            }
+          </section>
+        )
+      }
+
+      {
+        route === 'mail' && (
+          <section class="shell archive__section mail" aria-labelledby="mail-title">
+            <h2 id="mail-title">{jagoNewsletter.title[lang]}</h2>
+            <p class="archive__intro">{jagoNewsletter.desc[lang]}</p>
+            <a class="button" href={newsletterHref}>{jagoNewsletter.cta[lang]}</a>
+            <p class="meta">{t.jagoUniverse.mailFuture}</p>
+            <ul>
+              {jagoNewsletter.futureContents.map((item) => <li>{item[lang]}</li>)}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        route === 'archive' && (
+          <section class="shell archive__section" aria-labelledby="archive-title">
+            <h2 id="archive-title">{t.jagoUniverse.archiveTitle}</h2>
+            <div class="map">
+              {archiveSections.map((entry) => (
+                <a href={jagoPath(entry.route, lang)}>
+                  <span>{entry.code}</span>
+                  <strong>{entry.title[lang]}</strong>
+                  <small>{entry.desc[lang]}</small>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+    </main>
+
+    <SiteFooter lang={lang} showHome bordered />
+  </div>
+</BaseLayout>
+
+<style>
+  .archive {
+    min-height: 100vh;
+    color: var(--on-jago);
+    background: var(--night-800);
+  }
+
+  .archive__hero {
+    padding-top: clamp(44px, 8vw, 90px);
+    padding-bottom: clamp(36px, 6vw, 64px);
+  }
+
+  .archive__back,
+  .archive__code,
+  .meta,
+  .textLink,
+  .pending,
+  .map span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-lg);
+    text-transform: uppercase;
+  }
+
+  .archive__back,
+  .textLink {
+    color: var(--gold-bright);
+    border-bottom: 1px solid var(--gold-bright-line-soft);
+  }
+
+  .archive__code,
+  .meta,
+  .pending,
+  .map span {
+    color: var(--on-jago-faint);
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin-top: 0;
+  }
+
+  h1 {
+    margin: 18px 0;
+    max-width: 760px;
+    color: var(--cream-200);
+    font-size: clamp(38px, 7vw, 74px);
+    line-height: 1;
+  }
+
+  h2 {
+    color: var(--cream-200);
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.1;
+  }
+
+  h3 {
+    color: var(--cream-200);
+    font-size: 24px;
+  }
+
+  p,
+  li,
+  blockquote {
+    color: var(--on-jago-muted);
+    font-size: 17px;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .archive__hero p,
+  .archive__intro {
+    max-width: 62ch;
+    color: var(--on-jago-soft);
+  }
+
+  .archive__section {
+    padding-top: clamp(38px, 7vw, 74px);
+    padding-bottom: clamp(44px, 8vw, 88px);
+    border-top: 1px solid var(--on-jago-line);
+  }
+
+  .chapterList,
+  .noteList,
+  .reviewList,
+  .cartoonGrid,
+  .map {
+    display: grid;
+    gap: 1px;
+    background: var(--on-jago-line);
+  }
+
+  .chapterList,
+  .cartoonGrid,
+  .map {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+
+  .chapterList article,
+  .noteList article,
+  .reviewList blockquote,
+  .cartoonGrid article,
+  .map a,
+  .music,
+  .mail {
+    background: var(--night-800);
+  }
+
+  .chapterList article,
+  .noteList article,
+  .reviewList blockquote,
+  .cartoonGrid article,
+  .map a {
+    margin: 0;
+    padding: 24px;
+  }
+
+  blockquote {
+    font-style: italic;
+  }
+
+  blockquote footer {
+    margin-top: 12px;
+    color: var(--on-jago-faint);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: var(--track-md);
+    text-transform: uppercase;
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 5 / 4;
+    margin-bottom: 20px;
+    color: var(--on-jago-faint);
+    border: 1px dashed var(--gold-bright-line-strong);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: var(--track-md);
+    text-transform: uppercase;
+  }
+
+  .music ol {
+    margin: 22px 0;
+    padding-left: 22px;
+  }
+
+  .button {
+    display: inline-flex;
+    margin: 12px 0 28px;
+    padding: 13px 18px;
+    color: var(--night-800);
+    background: var(--gold-bright);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--track-md);
+    text-transform: uppercase;
+  }
+
+  .mail ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mail li {
+    padding: 8px 10px;
+    border: 1px solid var(--on-jago-line);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-sm);
+    text-transform: uppercase;
+  }
+
+  .map a {
+    min-height: 160px;
+    color: inherit;
+    transition: background 0.2s ease;
+  }
+
+  .map a:hover {
+    background: var(--night-650);
+  }
+
+  .map strong,
+  .map small {
+    display: block;
+  }
+
+  .map strong {
+    margin: 20px 0 8px;
+    color: var(--cream-200);
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  .map small {
+    color: var(--on-jago-muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+</style>

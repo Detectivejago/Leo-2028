@@ -9,6 +9,34 @@
       "title": "Detective Jago — Leonardo Stefanelli",
       "description": "A noir novel about a man who methodically investigates things that are none of his business. Short cases, excerpts and the case diary."
     },
+    "jagoChapters": {
+      "title": "Chapters — Detective Jago",
+      "description": "Archive of Detective Jago chapters, excerpts and narrative cases."
+    },
+    "jagoCartoons": {
+      "title": "Cartoons — Detective Jago",
+      "description": "The cartoons Jago delivers when he should be working on cases."
+    },
+    "jagoHoroscope": {
+      "title": "Jago's Horoscope — Detective Jago",
+      "description": "A fake, affectionate and melancholic astrology column from the Detective Jago universe."
+    },
+    "jagoReviews": {
+      "title": "They Say About Jago — Detective Jago",
+      "description": "Strictly unreliable, parodic and fictional reviews about Detective Jago."
+    },
+    "jagoNight": {
+      "title": "Detective Night — Detective Jago",
+      "description": "The textual soundtrack of the Detective Jago narrative universe."
+    },
+    "jagoMail": {
+      "title": "Mail from the Detective — Detective Jago",
+      "description": "Detective Jago's future newsletter: cases, cartoons, horoscopes and notes."
+    },
+    "jagoArchive": {
+      "title": "Jago Archive — Detective Jago",
+      "description": "Map of the Detective Jago editorial universe: novel, cartoons, horoscope, reviews, music and mail."
+    },
     "bananas": {
       "title": "Bananas Comics — Leonardo Stefanelli",
       "description": "Pen and watercolour cartoons, strips and paintings. Some works are available as prints."
@@ -76,6 +104,38 @@
       "submit": "Sign me up",
       "mailSubject": "Case diary signup"
     }
+  },
+
+  "jagoUniverse": {
+    "whatTitle": "What Detective Jago Is",
+    "latestTitle": "Latest Case",
+    "deskTitle": "From Jago's Desk",
+    "deskDesc": "The cartoons he delivers when he should be working on cases.",
+    "horoscopeTitle": "Jago's Horoscope",
+    "horoscopeDesc": "Not quite astrology, but accurate enough to be concerning.",
+    "reviewsTitle": "They Say About Jago",
+    "reviewsDesc": "Strictly unreliable reviews.",
+    "archiveTitle": "Archive",
+    "archiveCode": "ARCHIVE",
+    "archiveDesc": "Files, columns and side material from the Jago universe.",
+    "whoTitle": "Who Jago Is / Who Is Behind Jago",
+    "whoJago": "Jago lives in Milan, works as a cartoonist and occasionally as a private detective. He has instinct, bad habits and a tendency to mistake clues for feelings.",
+    "whoLeo": "Leonardo Stefanelli writes him, draws him and occasionally lets him believe he is in control.",
+    "readMore": "Keep reading",
+    "openArchive": "Open the archive",
+    "allChapters": "All chapters",
+    "allCartoons": "All cartoons",
+    "allHoroscope": "Horoscope archive",
+    "allReviews": "All unreliable reviews",
+    "listenSpotify": "Listen on Spotify",
+    "spotifyPending": "Configurable playlist: no Spotify link connected yet.",
+    "imagePending": "Image to add",
+    "minutes": "{n} min",
+    "caseNumber": "Case {n}",
+    "chapterArchiveIntro": "The structure is ready for full chapters, excerpts and working notes.",
+    "cartoonArchiveIntro": "Real images should go in src/assets/works or a future Jago-specific folder; for now every card remains an explicit placeholder.",
+    "mailFuture": "The column may include",
+    "backToJago": "Back to Detective Jago"
   },
 
   "bananas": {

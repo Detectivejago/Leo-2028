@@ -9,6 +9,34 @@
       "title": "Detective Jago — Leonardo Stefanelli",
       "description": "Un romanzo noir su un uomo che indaga con metodo su cose che non lo riguardano. Casi brevi, estratti e il diario del caso."
     },
+    "jagoChapters": {
+      "title": "Capitoli — Detective Jago",
+      "description": "Archivio dei capitoli, estratti e casi narrativi di Detective Jago."
+    },
+    "jagoCartoons": {
+      "title": "Vignette — Detective Jago",
+      "description": "Le vignette che Jago consegna quando dovrebbe occuparsi dei casi."
+    },
+    "jagoHoroscope": {
+      "title": "Oroscopo di Jago — Detective Jago",
+      "description": "Una rubrica astrologica finta, affettuosa e malinconica dall'universo di Detective Jago."
+    },
+    "jagoReviews": {
+      "title": "Dicono di Jago — Detective Jago",
+      "description": "Recensioni rigorosamente inaffidabili, parodiche e fittizie su Detective Jago."
+    },
+    "jagoNight": {
+      "title": "Detective Night — Detective Jago",
+      "description": "La colonna sonora testuale dell'universo narrativo di Detective Jago."
+    },
+    "jagoMail": {
+      "title": "Posta dal Detective — Detective Jago",
+      "description": "La newsletter futura di Detective Jago: casi, vignette, oroscopi e appunti."
+    },
+    "jagoArchive": {
+      "title": "Archivio Jago — Detective Jago",
+      "description": "Mappa dell'universo editoriale di Detective Jago: romanzo, vignette, oroscopo, recensioni, musica e posta."
+    },
     "bananas": {
       "title": "Bananas Comics — Leonardo Stefanelli",
       "description": "Vignette, strip e quadri a penna e acquerello. Alcune opere sono disponibili come stampa."
@@ -76,6 +104,38 @@
       "submit": "Iscrivimi",
       "mailSubject": "Iscrizione al diario del caso"
     }
+  },
+
+  "jagoUniverse": {
+    "whatTitle": "Cos'è Detective Jago",
+    "latestTitle": "Ultimo caso",
+    "deskTitle": "Dalla scrivania di Jago",
+    "deskDesc": "Le vignette che consegna quando dovrebbe occuparsi dei casi.",
+    "horoscopeTitle": "Oroscopo di Jago",
+    "horoscopeDesc": "Rubrica non astrologica, ma abbastanza precisa da preoccupare.",
+    "reviewsTitle": "Dicono di Jago",
+    "reviewsDesc": "Recensioni rigorosamente inaffidabili.",
+    "archiveTitle": "Archivio",
+    "archiveCode": "ARCHIVIO",
+    "archiveDesc": "Fascicoli, rubriche e materiali laterali dell'universo Jago.",
+    "whoTitle": "Chi è Jago / chi c'è dietro Jago",
+    "whoJago": "Jago vive a Milano, lavora come vignettista e occasionalmente come detective privato. Ha intuito, pessime abitudini e una certa tendenza a scambiare gli indizi per sentimenti.",
+    "whoLeo": "Leonardo Stefanelli lo scrive, lo disegna e ogni tanto gli lascia credere di avere il controllo.",
+    "readMore": "Continua a leggere",
+    "openArchive": "Apri l'archivio",
+    "allChapters": "Tutti i capitoli",
+    "allCartoons": "Tutte le vignette",
+    "allHoroscope": "Archivio oroscopo",
+    "allReviews": "Tutte le recensioni inaffidabili",
+    "listenSpotify": "Ascolta su Spotify",
+    "spotifyPending": "Playlist configurabile: nessun link Spotify collegato.",
+    "imagePending": "Immagine da inserire",
+    "minutes": "{n} min",
+    "caseNumber": "Caso {n}",
+    "chapterArchiveIntro": "La struttura è pronta per ospitare capitoli completi, estratti e appunti di lavorazione.",
+    "cartoonArchiveIntro": "Le immagini reali andranno in src/assets/works o in una futura cartella dedicata a Jago; per ora ogni scheda resta un segnaposto dichiarato.",
+    "mailFuture": "La rubrica potrà contenere",
+    "backToJago": "Torna a Detective Jago"
   },
 
   "bananas": {
