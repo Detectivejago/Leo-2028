@@ -12,8 +12,7 @@ export type JagoRouteKey =
   | 'reviews'
   | 'night'
   | 'mail'
-  | 'archive'
-  | 'aboutYou';
+  | 'archive';
 
 export const jagoRoutes: Record<JagoRouteKey, string> = {
   home: '/jago',
@@ -24,7 +23,6 @@ export const jagoRoutes: Record<JagoRouteKey, string> = {
   night: '/jago/detective-night',
   mail: '/jago/posta',
   archive: '/jago/archivio',
-  aboutYou: '/jago/about-you',
 };
 
 export function jagoPath(route: JagoRouteKey, lang: Lang): string {
@@ -194,11 +192,6 @@ export const detectiveNight = {
     en: 'The songs Jago listens to when he should be working.',
   },
   spotifyUrl: 'https://open.spotify.com/playlist/25yGKKfFHqPytdGSPuCMNf?si=70eed02148f34170' as string | null,
-  tracks: [
-    { title: 'Blue in Green', artist: 'Miles Davis' },
-    { title: 'I Put a Spell on You', artist: 'Nina Simone' },
-    { title: 'In a Sentimental Mood', artist: 'Duke Ellington & John Coltrane' },
-  ],
 };
 
 export const jagoNewsletter = {
@@ -264,11 +257,5 @@ export const archiveSections: Array<{
     code: 'POSTA',
     title: { it: 'Posta dal Detective', en: 'Mail from the Detective' },
     desc: { it: 'Una lettera quando il fascicolo si muove.', en: 'A letter when the file moves.' },
-  },
-  {
-    route: 'aboutYou',
-    code: 'ABOUT YOU',
-    title: { it: 'About You', en: 'About You' },
-    desc: { it: 'Probabilmente non parla di te.', en: 'It probably is not about you.' },
   },
 ];

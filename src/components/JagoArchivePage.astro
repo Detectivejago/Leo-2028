@@ -34,7 +34,6 @@ const metaByRoute = {
   night: t.meta.jagoNight,
   mail: t.meta.jagoMail,
   archive: t.meta.jagoArchive,
-  aboutYou: t.meta.jagoAboutYou,
   home: t.meta.jago,
 } as const;
 const pathByRoute = {
@@ -45,7 +44,6 @@ const pathByRoute = {
   night: routes.jagoNight,
   mail: routes.jagoMail,
   archive: routes.jagoArchive,
-  aboutYou: routes.jagoAboutYou,
   home: routes.jago,
 } as const;
 
@@ -53,7 +51,7 @@ const current = archiveSections.find((section) => section.route === route);
 const title = current?.title[lang] ?? t.jagoUniverse.archiveTitle;
 const desc = current?.desc[lang] ?? t.jagoUniverse.archiveDesc;
 const meta = metaByRoute[route];
-const visibleArchiveSections = archiveSections.filter((entry) => lang === 'it' || entry.route !== 'aboutYou');
+const spotifyEmbedUrl = 'https://open.spotify.com/embed/playlist/25yGKKfFHqPytdGSPuCMNf?utm_source=generator';
 ---
 
 <BaseLayout lang={lang} path={pathByRoute[route]} title={meta.title} description={meta.description} theme="night">
@@ -142,16 +140,37 @@ const visibleArchiveSections = archiveSections.filter((entry) => lang === 'it' |
       {
         route === 'night' && (
           <section class="shell archive__section music" aria-labelledby="night-title">
-            <h2 id="night-title">{detectiveNight.title[lang]}</h2>
-            <p class="archive__intro">{detectiveNight.desc[lang]}</p>
-            <ol>
-              {detectiveNight.tracks.map((track) => <li>{track.title} · {track.artist}</li>)}
-            </ol>
+            <div class="music__layout">
+              <div class="music__visual" aria-hidden="true">
+                <span></span>
+              </div>
+              <div class="music__copy">
+                <p class="archive__intro">{detectiveNight.desc[lang]}</p>
+                {
+                  detectiveNight.spotifyUrl ? (
+                    <a class="textLink textLink--spotify" href={detectiveNight.spotifyUrl} target="_blank" rel="noopener noreferrer">
+                      <svg class="spotifyIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M12 3.4a8.6 8.6 0 1 0 0 17.2 8.6 8.6 0 0 0 0-17.2Zm3.92 12.38a.58.58 0 0 1-.8.18c-2.18-1.34-4.7-1.6-7.55-.78a.58.58 0 1 1-.32-1.12c3.17-.91 6.01-.6 8.49.93.27.17.35.52.18.79Zm1.05-2.26a.7.7 0 0 1-.97.22c-2.5-1.54-5.6-1.92-8.57-1.03a.7.7 0 1 1-.4-1.34c3.36-1.01 6.88-.57 9.72 1.18.33.21.43.64.22.97Zm.1-2.42c-2.96-1.76-7.02-1.96-10.02-1.08a.82.82 0 0 1-.46-1.58c3.42-1 7.96-.77 11.32 1.23a.82.82 0 0 1-.84 1.43Z" />
+                      </svg>
+                      {t.jagoUniverse.listenSpotify}
+                    </a>
+                  ) : (
+                    <p class="pending">{t.jagoUniverse.spotifyPending}</p>
+                  )
+                }
+              </div>
+            </div>
             {
-              detectiveNight.spotifyUrl ? (
-                <a class="textLink" href={detectiveNight.spotifyUrl} target="_blank" rel="noopener noreferrer">{t.jagoUniverse.listenSpotify}</a>
-              ) : (
-                <p class="pending">{t.jagoUniverse.spotifyPending}</p>
+              detectiveNight.spotifyUrl && (
+                <iframe
+                  class="spotifyEmbed"
+                  title="Detective Night Spotify playlist"
+                  src={spotifyEmbedUrl}
+                  width="100%"
+                  height="352"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                />
               )
             }
           </section>
@@ -177,7 +196,7 @@ const visibleArchiveSections = archiveSections.filter((entry) => lang === 'it' |
           <section class="shell archive__section" aria-labelledby="archive-title">
             <h2 id="archive-title">{t.jagoUniverse.archiveTitle}</h2>
             <div class="map">
-              {visibleArchiveSections.map((entry) => (
+              {archiveSections.map((entry) => (
                 <a href={jagoPath(entry.route, lang)}>
                   <span>{entry.code}</span>
                   <strong>{entry.title[lang]}</strong>
@@ -339,9 +358,56 @@ const visibleArchiveSections = archiveSections.filter((entry) => lang === 'it' |
     text-transform: uppercase;
   }
 
-  .music ol {
-    margin: 22px 0;
-    padding-left: 22px;
+  .music__layout {
+    display: grid;
+    grid-template-columns: minmax(160px, 240px) minmax(0, 1fr);
+    gap: clamp(26px, 5vw, 58px);
+    align-items: center;
+    margin-bottom: clamp(30px, 5vw, 52px);
+  }
+
+  .music__visual {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: clamp(22px, 4vw, 34px);
+    background: var(--night-650);
+    border: 1px solid var(--on-jago-line);
+  }
+
+  .music__visual span {
+    width: 54%;
+    aspect-ratio: 1;
+    border: 1px solid var(--gold-bright-line-strong);
+    border-radius: 50%;
+  }
+
+  .music__copy {
+    display: grid;
+    gap: 18px;
+    align-content: center;
+  }
+
+  .textLink--spotify {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+  }
+
+  .spotifyIcon {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 auto;
+    fill: currentColor;
+  }
+
+  .spotifyEmbed {
+    display: block;
+    max-width: 760px;
+    border: 1px solid var(--on-jago-line);
+    border-radius: var(--radius-sm);
+    background: var(--night-850);
   }
 
   .button {
@@ -401,5 +467,19 @@ const visibleArchiveSections = archiveSections.filter((entry) => lang === 'it' |
     color: var(--on-jago-muted);
     font-size: 14px;
     line-height: 1.5;
+  }
+
+  @media (max-width: 720px) {
+    .music__layout {
+      grid-template-columns: 1fr;
+    }
+
+    .music__visual {
+      width: min(220px, 72vw);
+    }
+
+    .spotifyEmbed {
+      height: 320px;
+    }
   }
 </style>

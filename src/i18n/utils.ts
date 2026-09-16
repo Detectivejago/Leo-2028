@@ -21,6 +21,7 @@ export function getDict(lang: Lang): Dict {
 export const routes = {
   home: '/',
   about: '/about',
+  aboutYou: '/about-you',
   jago: '/jago',
   jagoChapters: '/jago/capitoli',
   jagoCartoons: '/jago/vignette',

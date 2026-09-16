@@ -12,6 +12,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) => !page.endsWith('/jago/about-you/'),
       i18n: {
         defaultLocale: 'it',
         locales: { it: 'it-IT', en: 'en-GB' },

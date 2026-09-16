@@ -24,7 +24,7 @@ const t = getDict(lang);
 const latest = chapters[0];
 const teaserReviews = unreliableReviews.slice(0, 3);
 const statueIllustration = getJagoIllustration('statue-couple');
-const worldSections = archiveSections.filter((entry) => lang === 'it' || entry.route !== 'aboutYou');
+const worldSections = archiveSections;
 ---
 
 <BaseLayout
@@ -134,19 +134,16 @@ const worldSections = archiveSections.filter((entry) => lang === 'it' || entry.r
       </section>
 
       <section class="shell section night" aria-labelledby="jago-night">
-        <div>
+        <div class="record record--landing" aria-hidden="true">
+          <div class="record__cover">
+            <span></span>
+          </div>
+        </div>
+
+        <div class="night__copy">
           <span class="section__index">04</span>
           <h2 id="jago-night">{detectiveNight.title[lang]}</h2>
           <p>{detectiveNight.desc[lang]}</p>
-        </div>
-
-        <div class="record">
-          <div class="record__cover" aria-hidden="true">
-            <span></span>
-          </div>
-          <ol>
-            {detectiveNight.tracks.map((track) => <li>{track.title} · {track.artist}</li>)}
-          </ol>
           {
             detectiveNight.spotifyUrl ? (
               <a class="textLink" href={detectiveNight.spotifyUrl} target="_blank" rel="noopener noreferrer">
@@ -520,10 +517,13 @@ const worldSections = archiveSections.filter((entry) => lang === 'it' || entry.r
 
   .record {
     display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 22px;
-    padding: 22px;
+    padding: clamp(24px, 4vw, 34px);
     border: 1px solid var(--on-jago-line);
+  }
+
+  .record--landing {
+    width: min(260px, 100%);
+    justify-self: center;
   }
 
   .record__cover {
@@ -541,24 +541,14 @@ const worldSections = archiveSections.filter((entry) => lang === 'it' || entry.r
     border-radius: 50%;
   }
 
-  .record ol {
-    margin: 0;
-    padding-left: 20px;
-    color: var(--on-jago-soft);
-    line-height: 1.8;
+  .night__copy {
+    align-self: center;
   }
 
-  .record .textLink,
-  .record .pending {
-    grid-column: 2;
-    align-self: end;
-  }
-
-  .record .textLink {
+  .night__copy .textLink {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    justify-self: start;
   }
 
   .spotifyIcon {
@@ -653,16 +643,12 @@ const worldSections = archiveSections.filter((entry) => lang === 'it' || entry.r
     }
 
     .record {
-      grid-template-columns: 1fr;
+      width: min(220px, 76vw);
+      justify-self: start;
     }
 
     .record__cover {
-      max-width: 180px;
-    }
-
-    .record .textLink,
-    .record .pending {
-      grid-column: auto;
+      width: 100%;
     }
   }
 
