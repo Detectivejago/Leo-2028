@@ -3,7 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MainNav from './MainNav.astro';
 import SectionNav from './SectionNav.astro';
 import SiteFooter from './SiteFooter.astro';
-import { getDict, fill, routes, type Lang } from '../i18n/utils';
+import JagoComingSoon from './JagoComingSoon.astro';
+import { site } from '../data/site';
+import { getDict, fill, type Lang } from '../i18n/utils';
 import {
   archiveSections,
   chapters,
@@ -12,6 +14,7 @@ import {
   jagoCartoons,
   jagoNewsletter,
   jagoPath,
+  jagoRoutes,
   getJagoNewsletterHref,
   unreliableReviews,
   type JagoRouteKey,
@@ -36,28 +39,22 @@ const metaByRoute = {
   archive: t.meta.jagoArchive,
   home: t.meta.jago,
 } as const;
-const pathByRoute = {
-  chapters: routes.jagoChapters,
-  cartoons: routes.jagoCartoons,
-  horoscope: routes.jagoHoroscope,
-  reviews: routes.jagoReviews,
-  night: routes.jagoNight,
-  mail: routes.jagoMail,
-  archive: routes.jagoArchive,
-  home: routes.jago,
-} as const;
+const path = jagoRoutes[route];
 
 const current = archiveSections.find((section) => section.route === route);
 const title = current?.title[lang] ?? t.jagoUniverse.archiveTitle;
 const desc = current?.desc[lang] ?? t.jagoUniverse.archiveDesc;
 const meta = metaByRoute[route];
-const spotifyEmbedUrl = 'https://open.spotify.com/embed/playlist/25yGKKfFHqPytdGSPuCMNf?utm_source=generator';
 ---
 
-<BaseLayout lang={lang} path={pathByRoute[route]} title={meta.title} description={meta.description} theme="night">
+{
+  site.jagoComingSoon ? (
+    <JagoComingSoon lang={lang} path={path} />
+  ) : (
+<BaseLayout lang={lang} path={path} title={meta.title} description={meta.description} theme="night">
   <div class="archive">
     <MainNav lang={lang} />
-    <SectionNav lang={lang} path={pathByRoute[route]} sibling="bananas" />
+    <SectionNav lang={lang} path={path} sibling="bananas" />
 
     <main id="main">
       <header class="shell archive__hero">
@@ -71,7 +68,6 @@ const spotifyEmbedUrl = 'https://open.spotify.com/embed/playlist/25yGKKfFHqPytdG
         route === 'chapters' && (
           <section class="shell archive__section" aria-labelledby="chapters-title">
             <h2 id="chapters-title">{t.jagoUniverse.allChapters}</h2>
-            <p class="archive__intro">{t.jagoUniverse.chapterArchiveIntro}</p>
             <div class="chapterList">
               {chapters.map((chapter) => (
                 <article>
@@ -92,7 +88,6 @@ const spotifyEmbedUrl = 'https://open.spotify.com/embed/playlist/25yGKKfFHqPytdG
         route === 'cartoons' && (
           <section class="shell archive__section" aria-labelledby="cartoons-title">
             <h2 id="cartoons-title">{t.jagoUniverse.allCartoons}</h2>
-            <p class="archive__intro">{t.jagoUniverse.cartoonArchiveIntro}</p>
             <div class="cartoonGrid">
               {jagoCartoons.map((cartoon) => (
                 <article>
@@ -161,11 +156,11 @@ const spotifyEmbedUrl = 'https://open.spotify.com/embed/playlist/25yGKKfFHqPytdG
               </div>
             </div>
             {
-              detectiveNight.spotifyUrl && (
+              detectiveNight.spotifyEmbedUrl && (
                 <iframe
                   class="spotifyEmbed"
                   title="Detective Night Spotify playlist"
-                  src={spotifyEmbedUrl}
+                  src={detectiveNight.spotifyEmbedUrl}
                   width="100%"
                   height="352"
                   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
@@ -212,6 +207,8 @@ const spotifyEmbedUrl = 'https://open.spotify.com/embed/playlist/25yGKKfFHqPytdG
     <SiteFooter lang={lang} showHome bordered />
   </div>
 </BaseLayout>
+  )
+}
 
 <style>
   .archive {
@@ -339,19 +336,6 @@ const spotifyEmbedUrl = 'https://open.spotify.com/embed/playlist/25yGKKfFHqPytdG
   blockquote footer {
     margin-top: 12px;
     color: var(--on-jago-faint);
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: var(--track-md);
-    text-transform: uppercase;
-  }
-
-  .placeholder {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 5 / 4;
-    margin-bottom: 20px;
-    color: var(--on-jago-faint);
-    border: 1px dashed var(--gold-bright-line-strong);
     font-family: var(--font-mono);
     font-size: 9.5px;
     letter-spacing: var(--track-md);

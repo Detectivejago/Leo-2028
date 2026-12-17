@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MainNav from './MainNav.astro';
+import SectionNav from './SectionNav.astro';
+import SiteFooter from './SiteFooter.astro';
+import { getDict, routes, type Lang } from '../i18n/utils';
+import { jagoIdentity } from '../data/jago';
+
+interface Props {
+  lang: Lang;
+  /** Rotta canonica della pagina che questo cartello sostituisce. */
+  path: string;
+}
+
+/**
+ * Cartello "Coming soon" di Detective Jago.
+ *
+ * Compare al posto di tutte le pagine Jago finché `site.jagoComingSoon` è `true`.
+ * Le pagine vere (JagoPage, JagoArchivePage) e i loro contenuti restano intatti:
+ * basta rimettere l'interruttore a `false` per farle tornare.
+ */
+const { lang, path } = Astro.props;
+const t = getDict(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={t.meta.jago.title}
+  description={t.meta.jagoComingSoon.description}
+  theme="night"
+  noindex={path !== routes.jago}
+>
+  <div class="soon">
+    <MainNav lang={lang} />
+    <SectionNav lang={lang} path={path} sibling="bananas" />
+
+    <main id="main" class="soon__body">
+      <span class="soon__eyebrow">{jagoIdentity.label[lang]}</span>
+      <h1 class="soon__title">{jagoIdentity.title[lang]}</h1>
+      <p class="soon__stamp">{t.jagoUniverse.comingSoon}</p>
+    </main>
+
+    <SiteFooter lang={lang} showHome bordered />
+  </div>
+</BaseLayout>
+
+<style>
+  .soon {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    color: var(--on-jago);
+    background:
+      radial-gradient(80% 45% at 50% 0%, var(--night-600) 0%, transparent 68%),
+      var(--night-800);
+  }
+
+  .soon__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 60px var(--gutter);
+    text-align: center;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .soon__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--track-xl);
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  .soon__title {
+    margin: 0;
+    font-size: clamp(42px, 8vw, 88px);
+    line-height: 0.98;
+    color: var(--cream-200);
+  }
+
+  /* Lo stesso timbro "Caso aperto" del fascicolo, con un'altra scritta. */
+  .soon__stamp {
+    margin: 10px 0 0;
+    padding: 9px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: var(--track-xl);
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    border: 1px solid var(--gold-bright-line-strong);
+    border-radius: var(--radius-sm);
+    transform: rotate(-2deg);
+  }
+</style>

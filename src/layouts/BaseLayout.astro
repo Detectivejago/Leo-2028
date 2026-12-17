@@ -14,16 +14,32 @@ interface Props {
   description: string;
   /** `night` per home e Jago, `paper` per Bananas. */
   theme?: 'night' | 'paper';
+  /** Lingue in cui la pagina esiste davvero. Di default tutte. */
+  availableLangs?: readonly Lang[];
+  /** Esclude la pagina dai motori di ricerca (es. 404). */
+  noindex?: boolean;
 }
 
-const { lang, path, title, description, theme = 'night' } = Astro.props;
+const {
+  lang,
+  path,
+  title,
+  description,
+  theme = 'night',
+  availableLangs = locales,
+  noindex = false,
+} = Astro.props;
 const t = getDict(lang);
 
 const canonical = new URL(localizePath(path, lang), Astro.site);
-const alternates = locales.map((code) => ({
-  code,
-  href: new URL(localizePath(path, code), Astro.site).href,
-}));
+// Una pagina in una sola lingua non dichiara alternative: punterebbero a un 404.
+const alternates =
+  availableLangs.length > 1
+    ? availableLangs.map((code) => ({
+        code,
+        href: new URL(localizePath(path, code), Astro.site).href,
+      }))
+    : [];
 const shareImage = await getImage({ src: shareImageSource, width: 1200, format: 'jpg' });
 const shareImageUrl = new URL(shareImage.src, Astro.site).href;
 const shareImageHeight = Math.round((shareImageSource.height / shareImageSource.width) * 1200);
@@ -42,14 +58,18 @@ const shareImageHeight = Math.round((shareImageSource.height / shareImageSource.
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical.href} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
 
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.code} href={alt.href} />)}
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={new URL(localizePath(path, defaultLang), Astro.site).href}
-    />
+    {
+      alternates.length > 0 && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(localizePath(path, defaultLang), Astro.site).href}
+        />
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Leonardo Stefanelli" />

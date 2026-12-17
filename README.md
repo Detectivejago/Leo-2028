@@ -16,10 +16,14 @@ npm run preview  # serve dist/
 | --- | --- |
 | `/` | `/en/` |
 | `/jago` | `/en/jago` |
+| `/jago/capitoli`, `/vignette`, `/oroscopo`, `/recensioni`, `/detective-night`, `/posta`, `/archivio` | stesse rotte sotto `/en/jago/` |
 | `/bananas` | `/en/bananas` |
+| `/about` | — (solo italiano) |
+| `/about-you` | — (solo italiano) |
 
 L'italiano è la lingua di default e non ha prefisso. Ogni pagina dichiara `hreflang`
-reciproci verso la controparte.
+reciproci verso la controparte. Le pagine in una sola lingua passano
+`availableLangs={[lang]}` a `BaseLayout`, che così non dichiara alternative inesistenti.
 
 ## Aggiungere un'opera alla galleria
 
@@ -52,7 +56,9 @@ Tutte le stringhe stanno in [`src/i18n/it.json`](src/i18n/it.json) e
 [`src/i18n/en.json`](src/i18n/en.json). I due file devono avere le stesse chiavi:
 se ne manca una, TypeScript lo segnala in fase di build.
 
-I racconti brevi di Detective Jago sono in [`src/data/cases.ts`](src/data/cases.ts).
+I contenuti di Detective Jago (capitoli, vignette, oroscopo, recensioni, playlist,
+newsletter) sono in [`src/data/jago.ts`](src/data/jago.ts). Il testo di About You è in
+[`src/data/about-you.it.txt`](src/data/about-you.it.txt).
 
 ## Link e configurazione
 
@@ -67,8 +73,8 @@ interruttori ereditati dall'editor di Claude Design:
 
 - `instagram`, `newsletter`, `shop` partono da `null`: inserisci solo URL reali
   quando esistono, altrimenti il sito non mostra link finti
-- `newsletterEndpoint` è `null`: finché resta così il blocco newsletter mostra un
-  link email invece di un form che non iscriverebbe nessuno
+- `newsletter` è `null`: finché resta così "Posta dal Detective" apre un'email
+  invece di un'iscrizione vera
 - Il dominio in `astro.config.mjs` (`site:`) alimenta canonical, hreflang e sitemap
 - La messa online su Cloudflare è descritta in [`DEPLOYMENT.md`](DEPLOYMENT.md)
 
@@ -77,8 +83,8 @@ interruttori ereditati dall'editor di Claude Design:
 ```
 src/
 ├─ assets/works/     immagini originali della galleria
-├─ components/       *Page.astro sono le tre pagine, il resto sono pezzi condivisi
-├─ data/             works, cases, site, resolver immagini
+├─ components/       *Page.astro sono le pagine, il resto sono pezzi condivisi
+├─ data/             works, jago, site, resolver immagini
 ├─ i18n/             dizionari + helper di rotta
 ├─ layouts/          BaseLayout: head, hreflang, view transitions
 ├─ pages/            involucri sottili, uno per lingua

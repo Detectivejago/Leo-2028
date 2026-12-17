@@ -12,7 +12,7 @@ cartella `dist/`.
 - Output directory: `dist`
 - Versione Node fissata: `22.16.0`
 - Sitemap: `https://leonardostefanelli.com/sitemap-index.xml`
-- Email mostrata nel sito: `ciao@leonardostefanelli.com`
+- Email mostrata nel sito: `leonardostefanelli8@gmail.com`
 
 Se il dominio reale è diverso da `leonardostefanelli.com`, aggiorna:
 
@@ -92,12 +92,13 @@ GitHub.
 
 ## Email del dominio
 
-Il sito usa `ciao@leonardostefanelli.com`. Per farla funzionare:
+Il sito usa la casella Gmail `leonardostefanelli8@gmail.com`, quindi non serve
+configurare nulla. Solo se un giorno vorrai un indirizzo sul dominio (es. `ciao@`):
 
 1. In Cloudflare apri il dominio.
 2. Vai in **Email**.
 3. Attiva **Email Routing**.
-4. Crea l'indirizzo `ciao`.
+4. Crea l'indirizzo `ciao` e aggiorna `email` in `src/data/site.ts`.
 5. Scegli la tua casella reale come destinazione.
 6. Conferma l'email di destinazione quando Cloudflare la invia.
 

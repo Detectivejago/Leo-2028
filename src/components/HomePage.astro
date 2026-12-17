@@ -34,10 +34,7 @@ const t = getDict(lang);
     <main id="main" class="home__body">
       <div class="home__intro">
         <h1 class="home__name">Leonardo<br />Stefanelli</h1>
-        <p class="home__tagline">
-          <span>{t.home.taglineLineOne}</span>
-          <span>{t.home.taglineLineTwo}</span>
-        </p>
+        <p class="home__tagline">{t.home.tagline}</p>
       </div>
 
       <HomeScene lang={lang} />
@@ -123,10 +120,6 @@ const t = getDict(lang);
     line-height: 1.5;
     color: var(--on-night-muted);
     text-wrap: pretty;
-  }
-
-  .home__tagline span {
-    display: block;
   }
 
 </style>

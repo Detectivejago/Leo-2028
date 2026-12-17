@@ -1,5 +1,5 @@
 import type { Lang } from '../i18n/utils';
-import { localizePath } from '../i18n/utils';
+import { localizePath, routes } from '../i18n/utils';
 import { site } from './site';
 
 type Localized = Record<Lang, string>;
@@ -15,14 +15,14 @@ export type JagoRouteKey =
   | 'archive';
 
 export const jagoRoutes: Record<JagoRouteKey, string> = {
-  home: '/jago',
-  chapters: '/jago/capitoli',
-  cartoons: '/jago/vignette',
-  horoscope: '/jago/oroscopo',
-  reviews: '/jago/recensioni',
-  night: '/jago/detective-night',
-  mail: '/jago/posta',
-  archive: '/jago/archivio',
+  home: routes.jago,
+  chapters: routes.jagoChapters,
+  cartoons: routes.jagoCartoons,
+  horoscope: routes.jagoHoroscope,
+  reviews: routes.jagoReviews,
+  night: routes.jagoNight,
+  mail: routes.jagoMail,
+  archive: routes.jagoArchive,
 };
 
 export function jagoPath(route: JagoRouteKey, lang: Lang): string {
@@ -37,7 +37,7 @@ export const jagoIdentity = {
     en: 'A detective who tries to understand the meaning of life through love stories, therapists, and love stories with therapists.',
   },
   intro: {
-    it: 'Jago vive a Milano, consegna vignette quando dovrebbe seguire una pista e prende appunti su tutto cio che non capisce. Il romanzo e il suo archivio raccolgono casi, disegni, oroscopi e prove di una lucidita intermittente.',
+    it: 'Jago vive a Milano, consegna vignette quando dovrebbe seguire una pista e prende appunti su tutto ciò che non capisce. Il romanzo e il suo archivio raccolgono casi, disegni, oroscopi e prove di una lucidità intermittente.',
     en: 'Jago lives in Milan, delivers cartoons when he should be following a lead and takes notes on everything he cannot understand. The novel and its archive gather cases, drawings, horoscopes and evidence of intermittent clarity.',
   },
   ctaPrimary: { it: 'Leggi il romanzo', en: 'Read the novel' },
@@ -60,7 +60,7 @@ export const chapters = [
       en: 'She watered the plants of a flat empty for two years.',
     },
     excerpt: {
-      it: 'Il portiere disse che non aveva visto niente, e lo disse tre volte, che e due volte piu di quanto serva a un uomo onesto.',
+      it: 'Il portiere disse che non aveva visto niente, e lo disse tre volte, che è due volte più di quanto serva a un uomo onesto.',
       en: 'The doorman said he had seen nothing, and he said it three times, which is twice more than an honest man needs.',
     },
   },
@@ -84,13 +84,13 @@ export const chapters = [
     n: '03',
     minutes: 12,
     status: { it: 'In lavorazione', en: 'In progress' },
-    title: { it: 'Il lunedi non ha alibi', en: 'Monday Has No Alibi' },
+    title: { it: 'Il lunedì non ha alibi', en: 'Monday Has No Alibi' },
     teaser: {
       it: 'Tutti dicono di essere stati a lavorare. Nessuno lo dimostra.',
       en: 'Everyone says they were at work. No one can prove it.',
     },
     excerpt: {
-      it: 'Il lunedi non mente: ti guarda e aspetta che sia tu a farlo per primo.',
+      it: 'Il lunedì non mente: ti guarda e aspetta che sia tu a farlo per primo.',
       en: 'Monday does not lie: it looks at you and waits for you to do it first.',
     },
   },
@@ -101,7 +101,7 @@ export const jagoCartoons = [
     id: 'consegna-in-ritardo',
     title: { it: 'Consegna in ritardo', en: 'Late Delivery' },
     note: {
-      it: 'Una vignetta promessa martedi, consegnata quando il caso era gia freddo.',
+      it: 'Una vignetta promessa martedì, consegnata quando il caso era già freddo.',
       en: 'A cartoon promised on Tuesday, delivered when the case had already gone cold.',
     },
   },
@@ -109,7 +109,7 @@ export const jagoCartoons = [
     id: 'testimone-silenzioso',
     title: { it: 'Il testimone silenzioso', en: 'The Silent Witness' },
     note: {
-      it: 'Jago interroga una tazza di caffe. La tazza collabora poco.',
+      it: 'Jago interroga una tazza di caffè. La tazza collabora poco.',
       en: 'Jago questions a cup of coffee. The cup offers little cooperation.',
     },
   },
@@ -127,21 +127,21 @@ export const horoscopes = [
   {
     sign: { it: 'Ariete', en: 'Aries' },
     text: {
-      it: 'Qualcuno ti dara ragione. Diffida: potrebbe non conoscerti abbastanza.',
+      it: 'Qualcuno ti darà ragione. Diffida: potrebbe non conoscerti abbastanza.',
       en: 'Someone will say you are right. Be suspicious: they may not know you well enough.',
     },
   },
   {
     sign: { it: 'Bilancia', en: 'Libra' },
     text: {
-      it: 'Cercherai equilibrio tra cuore e dignita. La dignita uscira a comprare sigarette.',
+      it: 'Cercherai equilibrio tra cuore e dignità. La dignità uscirà a comprare sigarette.',
       en: 'You will seek balance between heart and dignity. Dignity will step out for cigarettes.',
     },
   },
   {
     sign: { it: 'Pesci', en: 'Pisces' },
     text: {
-      it: "Una coincidenza sembrera un segno. Jago consiglia di controllare prima l'indirizzo.",
+      it: "Una coincidenza sembrerà un segno. Jago consiglia di controllare prima l'indirizzo.",
       en: 'A coincidence will look like a sign. Jago suggests checking the address first.',
     },
   },
@@ -151,28 +151,28 @@ export const unreliableReviews = [
   {
     source: { it: 'Un vicino del secondo piano', en: 'A neighbour from the second floor' },
     quote: {
-      it: 'Mi ha cambiato la vita. Adesso e molto peggio, ma almeno ha una trama.',
+      it: 'Mi ha cambiato la vita. Adesso è molto peggio, ma almeno ha una trama.',
       en: 'It changed my life. It is much worse now, but at least it has a plot.',
     },
   },
   {
     source: { it: 'La Commissione Condominiale per i Misteri Minori', en: 'The Committee for Minor Mysteries' },
     quote: {
-      it: "L'ho letto tutta la notte. Principalmente perche non riuscivo a dormire.",
+      it: "L'ho letto tutta la notte. Principalmente perché non riuscivo a dormire.",
       en: 'I read it all night. Mostly because I could not sleep.',
     },
   },
   {
     source: { it: 'Bagnante anonimo, ombrellone 17', en: 'Anonymous beachgoer, umbrella 17' },
     quote: {
-      it: 'Al mare, soltanto Jago. Anche perche il telefono non prendeva.',
+      it: 'Al mare, soltanto Jago. Anche perché il telefono non prendeva.',
       en: 'At the seaside, only Jago. Also because my phone had no signal.',
     },
   },
   {
     source: { it: 'Archivista sentimentale', en: 'Sentimental archivist' },
     quote: {
-      it: 'Un investigatore cosi inadatto alla felicita non si vedeva da anni.',
+      it: 'Un investigatore così inadatto alla felicità non si vedeva da anni.',
       en: 'An investigator this unsuited to happiness had not been seen in years.',
     },
   },
@@ -192,6 +192,8 @@ export const detectiveNight = {
     en: 'The songs Jago listens to when he should be working.',
   },
   spotifyUrl: 'https://open.spotify.com/playlist/25yGKKfFHqPytdGSPuCMNf?si=70eed02148f34170' as string | null,
+  /** Player incorporato nella pagina Detective Night. */
+  spotifyEmbedUrl: 'https://open.spotify.com/embed/playlist/25yGKKfFHqPytdGSPuCMNf?utm_source=generator' as string | null,
 };
 
 export const jagoNewsletter = {

@@ -10,7 +10,7 @@ const lang = 'it';
 const t = getDict(lang);
 ---
 
-<BaseLayout lang={lang} path={routes.about} title={t.meta.about.title} description={t.meta.about.description} theme="night">
+<BaseLayout lang={lang} path={routes.about} title={t.meta.about.title} description={t.meta.about.description} theme="night" availableLangs={[lang]}>
   <div class="about">
     <MainNav lang={lang} />
 

@@ -21,6 +21,10 @@ export const site = {
    *  Finché è `null` il blocco usa `newsletter` o, se manca, l'email. */
   newsletterEndpoint: null as OptionalUrl,
 
+  /** `true`: tutte le pagine di Detective Jago mostrano solo il cartello
+   *  "Coming soon". I contenuti restano nel codice: con `false` tornano visibili. */
+  jagoComingSoon: true,
+
   /** Mostra o nasconde i badge "STAMPA →" sulle opere in vendita.
    *  Vengono comunque nascosti se `shop` non punta a uno shop reale. */
   showShopBadges: true,

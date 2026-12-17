@@ -1,5 +1,5 @@
 ---
-import { getDict, routes, type Lang } from '../i18n/utils';
+import { getDict, localizePath, routes, defaultLang, type Lang } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -7,12 +7,14 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getDict(lang);
+/** About Me e About You esistono solo in italiano: dalle pagine inglesi lo dichiariamo. */
+const itOnly = lang === defaultLang ? undefined : defaultLang;
 ---
 
 <nav class="mainNav" aria-label={t.nav.mainLabel}>
-  <a href={routes.home}>{t.nav.home}</a>
-  <a href={routes.about}>{t.nav.aboutMe}</a>
-  <a href={routes.aboutYou}>{t.nav.aboutYou}</a>
+  <a href={localizePath(routes.home, lang)}>{t.nav.home}</a>
+  <a href={routes.about} hreflang={itOnly}>{t.nav.aboutMe}</a>
+  <a href={routes.aboutYou} hreflang={itOnly}>{t.nav.aboutYou}</a>
 </nav>
 
 <style>

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getDict, localizePath, routes, type Lang } from '../i18n/utils';
 import { getWorkImage } from '../data/images';
+import { site } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -32,7 +33,7 @@ const coverAlt =
         <div class="folder__rules" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
-        <span class="folder__badge">{t.home.jago.badge}</span>
+        <span class="folder__badge">{site.jagoComingSoon ? t.jagoUniverse.comingSoon : t.home.jago.badge}</span>
       </div>
     </div>
 

@@ -3,7 +3,7 @@
     "shareImageAlt": "Vignetta Bananas Comics con un uomo delle caverne che dipinge una notte stellata",
     "home": {
       "title": "Leonardo Stefanelli — scrittore e disegnatore",
-      "description": "Presto uscirà un film tratto dalla sua vita. Neflix si è attribuito i diritti per non comprarlo. Detective Jago, un noir comico. Bananas Comics, vignette a penna e acquerello."
+      "description": "Presto uscirà un film tratto dalla sua vita. Netflix si è attribuito i diritti per non comprarlo. Detective Jago, un noir comico. Bananas Comics, vignette a penna e acquerello."
     },
     "about": {
       "title": "About — Leonardo Stefanelli",
@@ -12,6 +12,9 @@
     "jago": {
       "title": "Detective Jago — Leonardo Stefanelli",
       "description": "Un detective che cerca di capire il senso della vita attraverso storie d’amore, terapeuti e storie d’amore con terapeuti."
+    },
+    "jagoComingSoon": {
+      "description": "Detective Jago, il noir comico di Leonardo Stefanelli. In arrivo."
     },
     "jagoChapters": {
       "title": "Capitoli — Detective Jago",
@@ -64,17 +67,12 @@
     "backHome": "Leonardo Stefanelli",
     "toJago": "Detective Jago",
     "toBananas": "Bananas Comics",
-    "langLabel": "Lingua",
-    "switchToEn": "Leggi in inglese",
-    "switchToIt": "Leggi in italiano"
+    "langLabel": "Lingua"
   },
 
   "home": {
     "eyebrow": "Scrittore & disegnatore",
-    "tagline": "Presto uscirà un film tratto dalla sua vita. Neflix si è attribuito i diritti per non comprarlo.",
-    "taglineLineOne": "Presto uscirà un film tratto dalla sua vita.",
-    "taglineLineTwo": "Neflix si è attribuito i diritti per non comprarlo.",
-    "reviewsTitle": "Dicono di me",
+    "tagline": "Prima il piacere, poi il dovere.",
     "jago": {
       "kicker": "Scrittura",
       "file": "Fascicolo 01",
@@ -108,47 +106,14 @@
       "Pondera come se non ci fosse un domani.",
       "Durante le lunghe notti d’estate, nutre la sua passione per le danze esotiche e le droghe tribali.",
       "Presto uscirà un film tratto dalla sua vita.",
-      "Neflix si è attribuito i diritti per non comprarlo."
+      "Netflix si è attribuito i diritti per non comprarlo."
     ]
   },
 
-  "jago": {
-    "eyebrow": "Il lato scrittura",
-    "title": "Detective Jago",
-    "intro": "Un detective che cerca di capire il senso della vita attraverso storie d’amore, terapeuti e storie d’amore con terapeuti.",
-    "ctaRead": "Leggi il primo capitolo",
-    "ctaCases": "Casi brevi",
-    "casesTitle": "Casi selezionati",
-    "caseNumber": "Caso {n}",
-    "minutes": "{n} min",
-    "excerptTitle": "Estratto",
-    "excerpt": [
-      "Il portiere disse che non aveva visto niente, e lo disse tre volte, che è due volte più di quanto serva a un uomo onesto.",
-      "Fuori pioveva quel tipo di pioggia che sembra chiedere scusa. Presi appunti su un tovagliolo, perché il taccuino l'avevo prestato a mia madre."
-    ],
-    "keepReading": "Continua a leggere",
-    "quotes": [
-      "«Noir che ride di sé senza mai smettere di essere noir.»",
-      "«Un detective che indaga soprattutto su se stesso.»"
-    ],
-    "quoteSource": "Note di lavorazione",
-    "newsletter": {
-      "title": "Il diario del caso",
-      "desc": "Una lettera quando esce un racconto nuovo. Niente di più.",
-      "label": "Il tuo indirizzo email",
-      "placeholder": "email",
-      "submit": "Iscrivimi",
-      "mailSubject": "Iscrizione al diario del caso"
-    }
-  },
-
   "jagoUniverse": {
+    "comingSoon": "Coming soon!",
     "whatTitle": "Cos'è Detective Jago",
     "latestTitle": "Ultimo caso",
-    "deskTitle": "Dalla scrivania di Jago",
-    "deskDesc": "Le vignette che consegna quando dovrebbe occuparsi dei casi.",
-    "horoscopeTitle": "Oroscopo di Jago",
-    "horoscopeDesc": "Rubrica non astrologica, ma abbastanza precisa da preoccupare.",
     "reviewsTitle": "Dicono di Jago",
     "reviewsDesc": "Recensioni rigorosamente inaffidabili.",
     "archiveTitle": "Archivio",
@@ -156,9 +121,6 @@
     "worldDesc": "Materiali laterali, rubriche, reperti e deviazioni dall'indagine principale.",
     "archiveCode": "ARCHIVIO",
     "archiveDesc": "Fascicoli, rubriche e materiali laterali dell'universo Jago.",
-    "whoTitle": "Chi è Jago / chi c'è dietro Jago",
-    "whoJago": "Jago vive a Milano, lavora come vignettista e occasionalmente come detective privato. Ha intuito, pessime abitudini e una certa tendenza a scambiare gli indizi per sentimenti.",
-    "whoLeo": "Leonardo Stefanelli lo scrive, lo disegna e ogni tanto gli lascia credere di avere il controllo.",
     "readMore": "Continua a leggere",
     "openArchive": "Apri l'archivio",
     "allChapters": "Tutti i capitoli",
@@ -167,16 +129,10 @@
     "allReviews": "Tutte le recensioni inaffidabili",
     "listenSpotify": "Ascolta su Spotify",
     "spotifyPending": "Playlist configurabile: nessun link Spotify collegato.",
-    "imagePending": "Immagine da inserire",
     "minutes": "{n} min",
     "caseNumber": "Caso {n}",
-    "chapterArchiveIntro": "La struttura è pronta per ospitare capitoli completi, estratti e appunti di lavorazione.",
-    "cartoonArchiveIntro": "Le immagini reali andranno in src/assets/works o in una futura cartella dedicata a Jago; per ora ogni scheda resta un segnaposto dichiarato.",
     "mailFuture": "La rubrica potrà contenere",
     "backToJago": "Torna a Detective Jago",
-    "aboutYouArchiveTitle": "About You",
-    "aboutYouArchiveDesc": "Probabilmente non parla di te.",
-    "aboutYouAside": "Probabilmente non parla di te.",
     "aboutYouTitle": "About You",
     "aboutYouCode": "PAGINA NON TROVATA",
     "aboutYouStatueDrawingAlt": "Disegno acquerellato di statue e mani",
